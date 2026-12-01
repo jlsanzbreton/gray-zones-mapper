@@ -19,7 +19,7 @@
       legend: '<b>1</b> decidido · <b>2</b> pendientes · <b>3</b> crítico sin decidir', fbOpen: '¿Te ha servido? Danos tu opinión',
       prev: '← Anterior', next: 'Siguiente →', lensOf: 'Lente {i} de 4', themeL: 'Tema claro', themeD: 'Tema oscuro', themeS: 'Como el sistema',
       openMark: 'abierto', mMode: 'Modo', mFile: 'Archivo', mView: 'Ver', mHelp: 'Ayuda', explain: 'Explicación del resultado',
-      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', ghostTitle: 'Versión anterior de este mapa · {d} · {c}', ghostKey: 'versión anterior', needTitle: 'Sin título no se guarda. Escribe uno para guardar el mapa en tu dispositivo.', needTitleToast: 'Ponle un título al mapa para guardarlo.', vAuto: 'antes de los cambios', vManual: 'guardada a mano', vRestore: 'antes de restaurar', vNow: 'ahora', saveErr: 'Este navegador no ha guardado el mapa ({e}). Exporta una copia desde Archivo → Mis mapas.', savedOk: 'Guardado en este dispositivo · {t}', storeState: 'Estado del guardado', nextLens: 'Siguiente lente →', toExplain: 'Ver la explicación →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
+      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', hLevel2: 'I · Nivel de gris', hBal2: 'II · Balance', hFoco2: 'III · Foco', resWait: 'Empieza por una lente y el resultado se irá construyendo aquí.', lvlMissing: 'Faltan: {l}.', lvlOf: '{s} de 12', lvlLow: 'decidido', lvlHigh: 'sin decidir', lvlNear4: 'Más cerca del 4: casi todo está decidido.', lvlMid: 'A medio camino entre el 4 y el 12.', lvlNear12: 'Más cerca del 12: mucho sin decidir.', lvlNote: 'La banda la decide la peor lente.', balWait: 'Aparece cuando las cuatro lentes tengan cifra.', knowW: 'Conocimiento', structW: 'Estructura', abbr: { OR: 'Over-rel.', OW: 'Owner.', UN: 'Uncert.', CO: 'Constr.' }, ghostTitle: 'Versión anterior de este mapa · {d} · {c}', ghostKey: 'versión anterior', needTitle: 'Sin título no se guarda en tu dispositivo.', needTitleToast: 'Ponle un título al mapa para guardarlo.', vAuto: 'antes de los cambios', vManual: 'guardada a mano', vRestore: 'antes de restaurar', vNow: 'ahora', saveErr: 'Este navegador no ha guardado el mapa ({e}). Exporta una copia desde Archivo → Mis mapas.', savedOk: 'Guardado en este dispositivo · {t}', storeState: 'Estado del guardado', nextLens: 'Siguiente lente →', toExplain: 'Ver el resultado →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
       sPri: 'Prioridad: {l} ({n})', sFirst: 'Primero: mira {l}', sTC: 'Primero: revisa lente a lente', sNone: 'Sin prioridad', mapsEmptyTitle: 'Aquí aparecerán tus mapas.', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
       intro: 'Piensa en <strong>una decisión concreta</strong>. En cada lente, la pregunta te ayuda a <strong>encontrar</strong> cosas; la cifra dice cuánto queda <strong>sin decidir</strong>. No cuenta cuántas cosas encuentras, sino si están decididas. <strong>Crítico</strong> = si falla, tumba la decisión.',
       titleLabel: 'Decisión que vas a mapear (opcional)', titleHint: 'Solo en tu dispositivo y en la ficha. Nunca va en el enlace. Usa roles, no nombres de personas.',
@@ -109,7 +109,7 @@
       legend: '<b>1</b> decided · <b>2</b> open items · <b>3</b> critical, undecided', fbOpen: 'Was it useful? Give us your feedback',
       prev: '← Previous', next: 'Next →', lensOf: 'Lens {i} of 4', themeL: 'Light theme', themeD: 'Dark theme', themeS: 'Same as system',
       openMark: 'open', mMode: 'Mode', mFile: 'File', mView: 'View', mHelp: 'Help', explain: 'Explanation of the result',
-      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', ghostTitle: 'Previous version of this map · {d} · {c}', ghostKey: 'previous version', needTitle: 'Untitled maps are not saved. Write a title to save the map on your device.', needTitleToast: 'Give the map a title to save it.', vAuto: 'before the changes', vManual: 'saved by hand', vRestore: 'before restoring', vNow: 'now', saveErr: 'This browser did not save the map ({e}). Export a copy from File → My maps.', savedOk: 'Saved on this device · {t}', storeState: 'Saving status', nextLens: 'Next lens →', toExplain: 'See the explanation →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
+      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', hLevel2: 'I · Grey level', hBal2: 'II · Balance', hFoco2: 'III · Focus', resWait: 'Start with any lens and the result will build up here.', lvlMissing: 'Missing: {l}.', lvlOf: '{s} out of 12', lvlLow: 'decided', lvlHigh: 'undecided', lvlNear4: 'Closer to 4: almost everything is decided.', lvlMid: 'Halfway between 4 and 12.', lvlNear12: 'Closer to 12: a lot is undecided.', lvlNote: 'The worst lens sets the band.', balWait: 'Shown once all four lenses have a score.', knowW: 'Knowledge', structW: 'Structure', abbr: { OR: 'Over-rel.', OW: 'Owner.', UN: 'Uncert.', CO: 'Constr.' }, ghostTitle: 'Previous version of this map · {d} · {c}', ghostKey: 'previous version', needTitle: 'Untitled maps are not saved on your device.', needTitleToast: 'Give the map a title to save it.', vAuto: 'before the changes', vManual: 'saved by hand', vRestore: 'before restoring', vNow: 'now', saveErr: 'This browser did not save the map ({e}). Export a copy from File → My maps.', savedOk: 'Saved on this device · {t}', storeState: 'Saving status', nextLens: 'Next lens →', toExplain: 'See the result →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
       sPri: 'Priority: {l} ({n})', sFirst: 'First: look at {l}', sTC: 'First: check lens by lens', sNone: 'No priority', mapsEmptyTitle: 'Your maps will appear here.', theme: 'Light / dark', legal: 'Legal notice and privacy',
       intro: 'Think of <strong>one specific decision</strong>. In each lens, the question helps you <strong>find</strong> things; the score says how much is still <strong>undecided</strong>. It does not count how many things you find, only whether they are decided. <strong>Critical</strong> = if it fails, it brings the decision down.',
       titleLabel: 'Decision you are mapping (optional)', titleHint: 'Only on your device and on the sheet. Never in the link. Use roles, not people\'s names.',
@@ -459,6 +459,32 @@
     }
     return h;
   }
+  // Resultado que se construye lente a lente: I nivel (código, suma y escala 4–12), II balance y III foco.
+  function resultHTML(an, hs) {
+    var l = L();
+    if (an.st === 'empty') return '<p class="res-wait">' + l.resWait + '</p>';
+    var cell = function (k) {
+      var x = an.V[k], v = x === null ? '–' : x === 'r' ? '1*' : String(x) + (cur.sc[k] ? '~' : '');
+      return '<span class="cd' + (x === null ? ' miss' : '') + '" title="' + nm(k) + '"><b>' + v + '</b><small>' + l.abbr[k] + '</small></span>';
+    };
+    var lvl = '<div class="rcode">' + cell('OR') + '<i>·</i>' + cell('OW') + '<span class="bar">|</span>' + cell('UN') + '<i>·</i>' + cell('CO') + '</div>';
+    if (an.complete) {
+      var pos = (an.sum - 4) / 8 * 100;
+      lvl += '<div class="scale" role="img" aria-label="' + esc(fill(l.lvlOf, { s: an.sum })) + '"><span class="mk" style="left:' + pos + '%"><em>' + an.sum + '</em></span></div>' +
+        '<div class="scale-l"><span>4 · ' + l.lvlLow + '</span><span>12 · ' + l.lvlHigh + '</span></div>' +
+        '<p>' + (an.sum < 8 ? l.lvlNear4 : an.sum === 8 ? l.lvlMid : l.lvlNear12) + ' <span class="tag">' + l.lvlNote + '</span></p>';
+    } else lvl += '<p class="tag">' + fill(l.lvlMissing, { l: list(an.miss) }) + '</p>';
+    var bal;
+    if (an.complete) {
+      var o = { k: an.kn, s: an.stS }, bp = (an.d + 2) / 4 * 100;
+      bal = '<div class="bal" role="img" aria-label="' + esc(l.structW + ' ' + an.stS + ', ' + l.knowW + ' ' + an.kn) + '"><span class="mid"></span><span class="mk" style="left:' + bp + '%"></span></div>' +
+        '<div class="scale-l"><span class="st-c">' + l.structW + ' ' + an.stS + '</span><span class="kn-c">' + l.knowW + ' ' + an.kn + '</span></div>' +
+        '<p>' + (an.d > 0 ? fill(l.balK, o) : an.d < 0 ? fill(l.balS, o) : fill(l.balE, o)).replace(/ \(.*\)\./, '.') + ' <span class="tag">' + l.recta[an.pattern] + '. ' + l.balTag + '</span></p>';
+    } else bal = '<p class="tag">' + l.balWait + '</p>';
+    return '<section class="rc"><h3>' + l.hLevel2 + (hs ? '<span class="hash">#' + hs + '</span>' : '') + '</h3>' + lvl + '</section>' +
+      '<section class="rc"><h3>' + l.hBal2 + '</h3>' + bal + '</section>' +
+      '<section class="rc"><h3>' + l.hFoco2 + '</h3>' + focoHTML(an) + '</section>';
+  }
   function readingsHTML(an) {
     var l = L(); if (an.st === 'empty') return '';
     var h = '<h3>' + l.hLevel + '</h3><p>' + (an.complete ? fill(l.sum, { s: an.sum }) : '—') + '</p>';
@@ -503,8 +529,8 @@
         h += '<label class="opt" data-v="' + v + '"><input type="radio" name="r-' + k + '" value="' + v + '"><span class="n">' + v + '</span><span>' + l.c[k][v - 1] + '</span></label>';
       });
       h += '<label class="opt star" data-v="r"><input type="radio" name="r-' + k + '" value="r"><span class="n">1*</span><span>' + l.star + '</span></label></fieldset>';
-      h += '<div class="note"><label class="sr" for="n-' + k + '">' + l.noteLabel + '</label><input type="text" id="n-' + k + '" data-lf="note" maxlength="200" autocomplete="off" enterkeyhint="next" placeholder="' + esc(ln.q !== null ? l.noteNudge : l.noteLabel) + '" value="' + esc(ln.note) + '"></div>';
-      h += '<div class="next-row" data-next' + (ln.q !== null ? '' : ' hidden') + '><button type="button" class="btn" data-act="next"></button></div>';
+      h += '<div class="note note-row"><label class="sr" for="n-' + k + '">' + l.noteLabel + '</label><input type="text" id="n-' + k + '" data-lf="note" maxlength="200" autocomplete="off" enterkeyhint="next" placeholder="' + esc(ln.q !== null ? l.noteNudge : l.noteLabel) + '" value="' + esc(ln.note) + '">' +
+        '<button type="button" class="btn next-btn" data-act="next" data-next' + (ln.q !== null ? '' : ' hidden') + '></button></div>';
     } else {
       h += '<ul class="crit-ref" aria-label="' + esc(l.critRef) + '">';
       [1, 2, 3].forEach(function (v) { h += '<li data-v="' + v + '"><span class="n">' + v + '</span><span>' + l.c[k][v - 1] + '</span></li>'; });
@@ -512,7 +538,7 @@
       var els = elemsOf(k);
       if (!els.length) h += '<p class="hintline" data-noels>' + l.noElems + ' ' + esc(l.ex[k]) + '</p>';
       els.forEach(function (e) { h += elHTML(e); });
-      h += '</div><button type="button" class="btn" data-act="add">' + l.addEl + '</button>';
+      h += '</div><div class="row spread"><button type="button" class="btn" data-act="add">' + l.addEl + '</button><button type="button" class="btn next-btn" data-act="next" data-next></button></div>';
       h += '<div class="reviewed" data-rev' + (els.length ? ' hidden' : '') + '><label><input class="cbx" type="checkbox" data-lf="reviewed"' + (ln.reviewed ? ' checked' : '') + '>' + l.reviewed + '</label>' +
         '<div class="note" data-why' + (ln.reviewed ? '' : ' hidden') + '><label class="sr" for="y-' + k + '">' + l.reviewedWhy + '</label><input type="text" id="y-' + k + '" data-lf="reason" maxlength="200" placeholder="' + esc(l.reviewedWhy) + '" value="' + esc(ln.reason) + '"></div></div>';
     }
@@ -558,7 +584,7 @@
       sec.querySelectorAll('input[type=radio]').forEach(function (r) { r.checked = String(cur.lenses[k].q) === r.value; });
       sec.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('sel', String(cur.lenses[k].q) === o.dataset.v); });
       var nr = sec.querySelector('[data-next]');
-      if (nr) { nr.hidden = cur.lenses[k].q === null; nr.querySelector('button').textContent = nextLens(k) ? l.nextLens : l.toExplain; }
+      if (nr) nr.hidden = cur.lenses[k].q === null;
     } else {
       sec.querySelectorAll('.crit-ref li').forEach(function (li) { li.classList.toggle('on', String(num(V)) === li.dataset.v); });
       var c = sec.querySelector('[data-computed]');
@@ -567,6 +593,7 @@
       var rev = sec.querySelector('[data-rev]'); if (rev) rev.hidden = has;
       var ne = sec.querySelector('[data-noels]'); if (ne) ne.hidden = has;
     }
+    var nb = sec.querySelector('[data-next]'); if (nb) nb.textContent = nextLens(k) ? l.nextLens : l.toExplain;
     sec.querySelector('[data-look]').hidden = !(an.st === 'incomplete' && V === null);
     sec.querySelector('[data-sc]').hidden = !cur.sc[k];
   }
@@ -581,14 +608,11 @@
     $('map').innerHTML = mapSVG(an, { ghost: gh });
     $('ghostKey').hidden = !gh;
     if (gh) { $('ghostKey').title = gh.title; $('ghostKey').querySelector('span').textContent = L().ghostKey; }
-    $('code').textContent = codeStr(an);
-    $('hash').textContent = hs ? '#' + hs : '';
     $('bands').innerHTML = bandsHTML(an);
     $('bands').classList.toggle('has-on', an.st === 'band' || an.st === 'toconfirm' || (an.st === 'incomplete' && an.minBand > 0));
     $('verdict').innerHTML = verdictHTML(an);
-    $('readings').innerHTML = readingsHTML(an);
-    $('explainSum').textContent = focusShort(an);
-    $('explain').hidden = an.st === 'empty';
+    $('result').innerHTML = resultHTML(an, hs);
+    $('result').classList.toggle('empty', an.st === 'empty');
     $('bbCode').textContent = codeStr(an);
     $('bbBand').textContent = an.st === 'empty' ? '' : an.st === 'toconfirm' ? l.toConfirm : an.st === 'incomplete' ? (an.minBand ? l.bands[an.minBand] + ' · ' + l.provisional : '—') : l.bands[an.minBand];
     $('fbCodeShow').textContent = hs ? fill(l.fbCode, { c: '#' + hs }) : l.fbNoCode;
@@ -664,9 +688,9 @@
       '<div class="f-head"><span class="t" id="fTitle">' + l.fichaT + '</span><span>' + l.fichaScale + ' · ' + date + '</span></div>' +
       '<div>' + l.fichaDec + ': ' + esc(cur.title.trim() || l.untitled) + ' · <span class="tag">' + l.fichaMode + ': ' + (cur.mode === 'q' ? l.fichaModeQ : l.fichaModeD) + '</span></div>' +
       (flag ? '<div class="f-flag">' + flag + '</div>' : '') +
-      '<div class="result-line" style="margin-top:6px"><span class="code">' + codeStr(an) + '</span><span class="hash">' + (hs ? '#' + hs : '') + '</span></div>' +
-      '<div class="bands">' + bandsHTML(an) + '</div><div class="verdict">' + verdictHTML(an) + '</div>' +
-      '<div class="f-grid"><div>' + mapSVG(an) + '<div class="legend">' + l.legend + '</div></div><div class="readings">' + readingsHTML(an) + '</div></div>' +
+      '<div class="bands' + (an.st === 'band' || an.st === 'toconfirm' || (an.st === 'incomplete' && an.minBand > 0) ? ' has-on' : '') + '">' + bandsHTML(an) + '</div><div class="verdict">' + verdictHTML(an) + '</div>' +
+      '<div class="f-grid"><div>' + mapSVG(an) + '<div class="legend">' + l.legend + '</div></div>' +
+      '<div class="res">' + resultHTML(an, hs) + '</div></div>' +
       body +
       '<div class="f-foot"><p>' + l.fichaLegend + '</p><p>' + l.foot1 + '</p><p>' + l.fichaFoot + ' · grayzonesmapper.com · © José Luis Sanz Bretón</p></div>';
   }
@@ -896,7 +920,7 @@
   function goNext() {
     var n = nextLens(active);
     if (n) setActive(n);
-    else { $('explain').open = true; $('explain').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    else { var r = $('result'); r.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash'); }
   }
   function onField(ev) {
     var t = ev.target, sec = t.closest('.lens'); if (!sec) return;

@@ -162,7 +162,41 @@ button{cursor:pointer}
 .lens.enter .q,.lens.enter fieldset,.lens.enter [data-body]>*{animation:lensIn .5s cubic-bezier(.22,.61,.36,1) both}
 .lens.enter fieldset{animation-delay:.06s}
 @keyframes lensIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-.next-row{display:flex;justify-content:flex-end;margin-top:8px}
+.note-row{display:flex;gap:8px;align-items:stretch}
+.note-row input{flex:1;min-width:0}
+.next-btn{white-space:nowrap}
+.row.spread{justify-content:space-between;margin-top:4px}
+/* Resultado en construcción */
+.res{display:grid;grid-template-columns:1.15fr 1fr 1.25fr;gap:10px;margin-top:10px}
+.res.empty{display:block}
+.res-wait{margin:0;padding:14px 16px;border:1px dashed var(--border);border-radius:12px;color:var(--text-3);font-size:13.5px}
+.rc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 14px 10px;min-width:0;animation:resIn .4s ease both}
+.rc h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:500;margin:0 0 8px}
+.rc h3 .hash{letter-spacing:0;text-transform:none;font-size:11px}
+.rc p{margin:6px 0 0;font-size:13px;color:var(--text-2);line-height:1.45}
+.rc p b{color:var(--text)}
+.rc ul{margin:4px 0 0;padding-left:16px;font-size:12.5px;color:var(--text-2)}
+.rcode{display:flex;align-items:flex-end;gap:2px}
+.rcode .cd{display:flex;flex-direction:column;align-items:center;min-width:34px}
+.rcode .cd b{font-size:24px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--text)}
+.rcode .cd small{font-size:9px;color:var(--text-3);letter-spacing:.02em;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcode .cd.miss b{color:var(--provisional)}
+.rcode i{font-style:normal;color:var(--text-3);font-size:20px;padding-bottom:14px}
+.rcode .bar{color:var(--text-3);font-size:24px;padding:0 6px 12px}
+.scale,.bal{position:relative;height:6px;border-radius:3px;margin:20px 6px 4px;background:var(--surface-2);background-image:repeating-linear-gradient(90deg,var(--border-strong) 0 1px,transparent 1px 12.5%)}
+.bal{background-image:none;margin-top:12px}
+.bal .mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--border-strong)}
+.scale .mk,.bal .mk{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);transform:translate(-50%,-50%);transition:left .45s cubic-bezier(.22,.61,.36,1)}
+.scale .mk em{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--accent-text);font-weight:600}
+.scale-l{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--text-3)}
+.scale-l .kn-c{color:var(--know)}.scale-l .st-c{color:var(--struct)}
+.res.flash .rc{animation:resFlash 1.1s ease}
+@keyframes resIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes resFlash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.ficha .res{grid-template-columns:1fr;margin-top:0}
+.ficha .rc{animation:none}
+.ficha .legend{display:block;text-align:center;margin:0 0 6px}
+.scale{margin-top:24px}
 [hidden]{display:none!important}
 .title-hint{margin:4px 0 0;font-size:12.5px;color:var(--accent-text)}
 #saveState{margin:6px 0 10px}
@@ -221,14 +255,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .scbadge{font-size:12.5px;color:var(--no-consensus);margin-top:6px}
 
 /* Lectura */
-.explain{margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
-.explain summary{cursor:pointer;list-style:none;padding:11px 16px;display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--text)}
-.explain summary::-webkit-details-marker{display:none}
-.explain summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--text-3);border-bottom:1.5px solid var(--text-3);transform:rotate(-45deg);margin-right:2px;align-self:center;transition:transform .15s}
-.explain[open] summary::before{transform:rotate(45deg)}
-.explain .es{font-size:13px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.explain .readings{padding:0 16px 12px;border-top:1px solid var(--border);padding-top:10px}
-.readings{}
 .readings h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:500;margin:10px 0 3px}
 .readings h3:first-child{margin-top:0}
 .readings p{margin:0 0 5px;font-size:14px;color:var(--text-2)}
@@ -325,6 +351,7 @@ textarea{width:100%;min-height:80px;background:transparent;border:1px solid var(
   .bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--border);padding:9px 16px max(9px,env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px}
   .bottombar .bc{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
   .f-grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   .el .g{grid-template-columns:1fr}
@@ -353,7 +380,9 @@ textarea{width:100%;min-height:80px;background:transparent;border:1px solid var(
   #fichaModal{display:block!important;position:static;padding:0;overflow:visible;background:none}
   .ficha{border:0;padding:0;border-radius:0}
   .f-grid{grid-template-columns:260px 1fr}
-  .band,.bw,.m-pt{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .band,.bw,.m-pt,.scale,.bal,.mk,.mid{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ficha .bands .bw{opacity:1;filter:none}
+  .ficha .bands .bw:not(.on){opacity:.55}
   tr,.f-grid{break-inside:avoid}
   @page{size:A4;margin:14mm}
 }
@@ -414,7 +443,6 @@ textarea{width:100%;min-height:80px;background:transparent;border:1px solid var(
     <div id="banners" role="region" aria-live="polite"></div>
     <div class="mapbox" id="map"></div>
     <div class="legend"><span id="legendTxt"></span><span class="gkey" id="ghostKey" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg><span></span></span><button type="button" class="qm" id="howBtn2" aria-label="">?</button></div>
-    <div class="result-line"><span class="code" id="code"></span><span class="hash" id="hash"></span></div>
     <div class="bands" id="bands"></div>
     <div class="verdict" id="verdict" aria-live="polite"></div>
   </section>
@@ -422,10 +450,7 @@ textarea{width:100%;min-height:80px;background:transparent;border:1px solid var(
   <main>
     <div class="tabs" role="tablist" id="tabs" aria-label="Lentes"></div>
     <div id="lensPanel" role="tabpanel"></div>
-    <details class="explain" id="explain">
-      <summary><span data-i18n="explain"></span><span class="es" id="explainSum"></span></summary>
-      <div class="readings" id="readings"></div>
-    </details>
+    <div class="res" id="result" aria-live="polite"></div>
   </main>
 </div>
 
@@ -512,6 +537,6 @@ textarea{width:100%;min-height:80px;background:transparent;border:1px solid var(
 
 <script src="/site.js" defer></script>
 <script src="/v2/db.js?v=1" defer></script>
-<script src="/v2/app.js?v=8" defer></script>
+<script src="/v2/app.js?v=11" defer></script>
 </body>
 </html>
