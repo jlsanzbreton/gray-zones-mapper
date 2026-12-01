@@ -19,7 +19,10 @@
       legend: '<b>1</b> decidido · <b>2</b> pendientes · <b>3</b> crítico sin decidir', fbOpen: '¿Te ha servido? Danos tu opinión',
       prev: '← Anterior', next: 'Siguiente →', lensOf: 'Lente {i} de 4', themeL: 'Tema claro', themeD: 'Tema oscuro', themeS: 'Como el sistema',
       openMark: 'abierto', mMode: 'Modo', mFile: 'Archivo', mView: 'Ver', mHelp: 'Ayuda', explain: 'Explicación del resultado',
-      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', hLevel2: 'I · Nivel de gris', hBal2: 'II · Balance', hFoco2: 'III · Foco', resWait: 'Empieza por una lente y el resultado se irá construyendo aquí.', lvlMissing: 'Faltan: {l}.', lvlOf: '{s} de 12', lvlLow: 'decidido', lvlHigh: 'sin decidir', lvlNear4: 'Más cerca del 4: casi todo está decidido.', lvlMid: 'A medio camino entre el 4 y el 12.', lvlNear12: 'Más cerca del 12: mucho sin decidir.', lvlNote: 'La banda la decide la peor lente.', balWait: 'Aparece cuando las cuatro lentes tengan cifra.', knowW: 'Conocimiento', structW: 'Estructura', abbr: { OR: 'Over-rel.', OW: 'Owner.', UN: 'Uncert.', CO: 'Constr.' }, ghostTitle: 'Versión anterior de este mapa · {d} · {c}', ghostKey: 'versión anterior', needTitle: 'Sin título no se guarda en tu dispositivo.', needTitleToast: 'Ponle un título al mapa para guardarlo.', vAuto: 'antes de los cambios', vManual: 'guardada a mano', vRestore: 'antes de restaurar', vNow: 'ahora', saveErr: 'Este navegador no ha guardado el mapa ({e}). Exporta una copia desde Archivo → Mis mapas.', savedOk: 'Guardado en este dispositivo · {t}', storeState: 'Estado del guardado', nextLens: 'Siguiente lente →', toExplain: 'Ver el resultado →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
+      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', balHeadS: 'Pesa más la estructura que el conocimiento.', balHeadK: 'Pesa más el conocimiento que la estructura.', balHeadE: 'Estructura y conocimiento pesan lo mismo.',
+      alignOne: 'Trata de alinear {a} con {b}: {a} está en {x} y {b} en {y}.', alignBoth: 'Trata de alinear Ownership con Constraints ({a} y {b}) y Over-reliance con Uncertainty ({c} y {d}).', alignNone: 'Cada grupo está alineado por dentro: ninguna lente va descolgada.',
+      balTip: 'Conocimiento = Over-reliance + Uncertainty: lo que damos por sentado y lo que no sabemos. Estructura = Ownership + Constraints: quién se encarga y qué límites hay. Es una hipótesis del método, aún por contrastar con casos reales.',
+      lvlTxtMin: 'En el mínimo: todo decidido.', lvlTxtMax: 'En el máximo: todo crítico sin decidir.', lvlTxtLow: 'Cerca de «todo decidido».', lvlTxtMid: 'A medio camino entre «todo decidido» y «todo sin decidir».', lvlTxtHigh: 'Cerca de «todo sin decidir».', lvlCrit: 'Aun así, en {l} hay algo crítico sin decidir, y eso pesa más que la suma.', hLevel2: 'I · Nivel de gris', hBal2: 'II · Balance', hFoco2: 'III · Foco', resWait: 'Empieza por una lente y el resultado se irá construyendo aquí.', lvlMissing: 'Faltan: {l}.', lvlOf: '{s} de 12', lvlLow: 'decidido', lvlHigh: 'sin decidir', lvlNear4: 'Más cerca del 4: casi todo está decidido.', lvlMid: 'A medio camino entre el 4 y el 12.', lvlNear12: 'Más cerca del 12: mucho sin decidir.', lvlNote: 'La banda la decide la peor lente.', balWait: 'Aparece cuando las cuatro lentes tengan cifra.', knowW: 'Conocimiento', structW: 'Estructura', abbr: { OR: 'Over-rel.', OW: 'Owner.', UN: 'Uncert.', CO: 'Constr.' }, ghostTitle: 'Versión anterior de este mapa · {d} · {c}', ghostKey: 'versión anterior', needTitle: 'Sin título no se guarda en tu dispositivo.', needTitleToast: 'Ponle un título al mapa para guardarlo.', vAuto: 'antes de los cambios', vManual: 'guardada a mano', vRestore: 'antes de restaurar', vNow: 'ahora', saveErr: 'Este navegador no ha guardado el mapa ({e}). Exporta una copia desde Archivo → Mis mapas.', savedOk: 'Guardado en este dispositivo · {t}', storeState: 'Estado del guardado', nextLens: 'Siguiente lente →', toExplain: 'Ver el resultado →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
       sPri: 'Prioridad: {l} ({n})', sFirst: 'Primero: mira {l}', sTC: 'Primero: revisa lente a lente', sNone: 'Sin prioridad', mapsEmptyTitle: 'Aquí aparecerán tus mapas.', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
       intro: 'Piensa en <strong>una decisión concreta</strong>. En cada lente, la pregunta te ayuda a <strong>encontrar</strong> cosas; la cifra dice cuánto queda <strong>sin decidir</strong>. No cuenta cuántas cosas encuentras, sino si están decididas. <strong>Crítico</strong> = si falla, tumba la decisión.',
       titleLabel: 'Decisión que vas a mapear (opcional)', titleHint: 'Solo en tu dispositivo y en la ficha. Nunca va en el enlace. Usa roles, no nombres de personas.',
@@ -76,9 +79,9 @@
       fFirst: '<b>Primero:</b> mira {list}.', fProv: '<b>De lo ya puntuado (provisional):</b> la cifra más alta es {list} ({n}).',
       fCritAlready: 'Ya hay algo crítico sin decidir en {l}, aunque falte mirar {m}.',
       fTC: '<b>Primero:</b> revisa lente a lente. Empieza por {l}: escribe una línea con lo que has visto y decidido, o márcala como revisada sin elementos.',
-      f0: '<b>Sin prioridad:</b> todo lo que has visto tiene decisión y dueño.', f0star: '<b>Revisa</b> las lentes marcadas sin elementos: {list}.',
-      f1: '<b>Prioridad:</b> {list} (2): hay pendientes, ninguno crítico. Ciérralos con fecha.',
-      f3: '<b>Prioridad:</b> {list} (3): hay algo crítico sin decidir. Decídelo antes de seguir.',
+      f0: '<b>Nada pendiente:</b> todo lo que has visto tiene decisión y dueño.', f0star: 'Vuelve a mirar las lentes marcadas sin elementos: {list}.',
+      f1: '<b>Empieza por {list}:</b> hay pendientes, ninguno crítico. Ponles dueño y fecha.',
+      f3: '<b>Empieza por {list}:</b> hay algo crítico sin decidir. Decide qué haces y quién se encarga antes de seguir.',
       fCritList: 'Críticos sin decidir:', fPendList: 'Pendientes por cerrar:', owner: 'dueño', ifFails: 'si falla', cascade: 'efecto cascada', noOwner: 'sin dueño',
       secS: '<b>Además</b> <span class="tag">(hipótesis)</span>: la estructura está desalineada.', secK: '<b>Además</b> <span class="tag">(hipótesis)</span>: el conocimiento está desalineado.', secB: '<b>Además</b> <span class="tag">(hipótesis)</span>: hay desajuste en los dos grupos.',
       secL: ' Mira por qué {l} ({a}) no va a la par de {p} ({b}).',
@@ -109,7 +112,10 @@
       legend: '<b>1</b> decided · <b>2</b> open items · <b>3</b> critical, undecided', fbOpen: 'Was it useful? Give us your feedback',
       prev: '← Previous', next: 'Next →', lensOf: 'Lens {i} of 4', themeL: 'Light theme', themeD: 'Dark theme', themeS: 'Same as system',
       openMark: 'open', mMode: 'Mode', mFile: 'File', mView: 'View', mHelp: 'Help', explain: 'Explanation of the result',
-      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', hLevel2: 'I · Grey level', hBal2: 'II · Balance', hFoco2: 'III · Focus', resWait: 'Start with any lens and the result will build up here.', lvlMissing: 'Missing: {l}.', lvlOf: '{s} out of 12', lvlLow: 'decided', lvlHigh: 'undecided', lvlNear4: 'Closer to 4: almost everything is decided.', lvlMid: 'Halfway between 4 and 12.', lvlNear12: 'Closer to 12: a lot is undecided.', lvlNote: 'The worst lens sets the band.', balWait: 'Shown once all four lenses have a score.', knowW: 'Knowledge', structW: 'Structure', abbr: { OR: 'Over-rel.', OW: 'Owner.', UN: 'Uncert.', CO: 'Constr.' }, ghostTitle: 'Previous version of this map · {d} · {c}', ghostKey: 'previous version', needTitle: 'Untitled maps are not saved on your device.', needTitleToast: 'Give the map a title to save it.', vAuto: 'before the changes', vManual: 'saved by hand', vRestore: 'before restoring', vNow: 'now', saveErr: 'This browser did not save the map ({e}). Export a copy from File → My maps.', savedOk: 'Saved on this device · {t}', storeState: 'Saving status', nextLens: 'Next lens →', toExplain: 'See the result →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
+      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', balHeadS: 'Structure weighs more than knowledge.', balHeadK: 'Knowledge weighs more than structure.', balHeadE: 'Structure and knowledge weigh the same.',
+      alignOne: 'Try to bring {a} into line with {b}: {a} is at {x} and {b} at {y}.', alignBoth: 'Try to bring Ownership into line with Constraints ({a} and {b}) and Over-reliance with Uncertainty ({c} and {d}).', alignNone: 'Each group is in line within itself: no lens is out on its own.',
+      balTip: 'Knowledge = Over-reliance + Uncertainty: what we take for granted and what we do not know. Structure = Ownership + Constraints: who takes things on and what limits there are. It is a working hypothesis of the method, still to be tested on real cases.',
+      lvlTxtMin: 'At the minimum: everything decided.', lvlTxtMax: 'At the maximum: everything critical and undecided.', lvlTxtLow: 'Close to "all decided".', lvlTxtMid: 'Halfway between "all decided" and "all undecided".', lvlTxtHigh: 'Close to "all undecided".', lvlCrit: 'Even so, {l} has something critical undecided, and that outweighs the sum.', hLevel2: 'I · Grey level', hBal2: 'II · Balance', hFoco2: 'III · Focus', resWait: 'Start with any lens and the result will build up here.', lvlMissing: 'Missing: {l}.', lvlOf: '{s} out of 12', lvlLow: 'decided', lvlHigh: 'undecided', lvlNear4: 'Closer to 4: almost everything is decided.', lvlMid: 'Halfway between 4 and 12.', lvlNear12: 'Closer to 12: a lot is undecided.', lvlNote: 'The worst lens sets the band.', balWait: 'Shown once all four lenses have a score.', knowW: 'Knowledge', structW: 'Structure', abbr: { OR: 'Over-rel.', OW: 'Owner.', UN: 'Uncert.', CO: 'Constr.' }, ghostTitle: 'Previous version of this map · {d} · {c}', ghostKey: 'previous version', needTitle: 'Untitled maps are not saved on your device.', needTitleToast: 'Give the map a title to save it.', vAuto: 'before the changes', vManual: 'saved by hand', vRestore: 'before restoring', vNow: 'now', saveErr: 'This browser did not save the map ({e}). Export a copy from File → My maps.', savedOk: 'Saved on this device · {t}', storeState: 'Saving status', nextLens: 'Next lens →', toExplain: 'See the result →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
       sPri: 'Priority: {l} ({n})', sFirst: 'First: look at {l}', sTC: 'First: check lens by lens', sNone: 'No priority', mapsEmptyTitle: 'Your maps will appear here.', theme: 'Light / dark', legal: 'Legal notice and privacy',
       intro: 'Think of <strong>one specific decision</strong>. In each lens, the question helps you <strong>find</strong> things; the score says how much is still <strong>undecided</strong>. It does not count how many things you find, only whether they are decided. <strong>Critical</strong> = if it fails, it brings the decision down.',
       titleLabel: 'Decision you are mapping (optional)', titleHint: 'Only on your device and on the sheet. Never in the link. Use roles, not people\'s names.',
@@ -166,9 +172,9 @@
       fFirst: '<b>First:</b> look at {list}.', fProv: '<b>From what is scored so far (provisional):</b> the highest score is {list} ({n}).',
       fCritAlready: 'There is already something critical undecided in {l}, even though {m} is still missing.',
       fTC: '<b>First:</b> check lens by lens. Start with {l}: write one line on what you saw and decided, or mark it as checked with nothing relevant.',
-      f0: '<b>No priority:</b> everything you have seen has a decision and an owner.', f0star: '<b>Check</b> the lenses marked with nothing relevant: {list}.',
-      f1: '<b>Priority:</b> {list} (2): open items, none critical. Close them with a date.',
-      f3: '<b>Priority:</b> {list} (3): something critical is undecided. Decide it before moving on.',
+      f0: '<b>Nothing open:</b> everything you have seen has a decision and an owner.', f0star: 'Take another look at the lenses marked with nothing relevant: {list}.',
+      f1: '<b>Start with {list}:</b> there are open items, none critical. Give them an owner and a date.',
+      f3: '<b>Start with {list}:</b> something critical is undecided. Decide what to do and who takes it on before moving on.',
       fCritList: 'Critical, undecided:', fPendList: 'Open items to close:', owner: 'owner', ifFails: 'if it fails', cascade: 'cascade effect', noOwner: 'no owner',
       secS: '<b>Also</b> <span class="tag">(hypothesis)</span>: structure is out of line.', secK: '<b>Also</b> <span class="tag">(hypothesis)</span>: knowledge is out of line.', secB: '<b>Also</b> <span class="tag">(hypothesis)</span>: both groups are out of line.',
       secL: ' Look at why {l} ({a}) is not level with {p} ({b}).',
@@ -451,7 +457,7 @@
       if (an.max === 3) h += listEls(l.fCritList, focoElems(an.primary, 'crit'), true);
       else h += listEls(l.fPendList, focoElems(an.primary, 'pend'), false);
     }
-    if (an.sec.length) {
+    if (false && an.sec.length) {
       var t = an.pattern === 'horizontal' ? l.secS : an.pattern === 'vertical' ? l.secK : l.secB;
       var show = an.sec.filter(function (k) { return !(an.primary.length === 1 && an.primary[0] === k); });
       show.forEach(function (k) { t += fill(l.secL, { l: nm(k), a: n(k), p: nm(PAIR[k]), b: n(PAIR[k]) }); });
@@ -472,18 +478,25 @@
       var pos = (an.sum - 4) / 8 * 100;
       lvl += '<div class="scale" role="img" aria-label="' + esc(fill(l.lvlOf, { s: an.sum })) + '"><span class="mk" style="left:' + pos + '%"><em>' + an.sum + '</em></span></div>' +
         '<div class="scale-l"><span>4 · ' + l.lvlLow + '</span><span>12 · ' + l.lvlHigh + '</span></div>' +
-        '<p>' + (an.sum < 8 ? l.lvlNear4 : an.sum === 8 ? l.lvlMid : l.lvlNear12) + ' <span class="tag">' + l.lvlNote + '</span></p>';
+        '<p>' + (an.sum === 4 ? l.lvlTxtMin : an.sum === 12 ? l.lvlTxtMax : an.sum < 8 ? l.lvlTxtLow : an.sum === 8 ? l.lvlTxtMid : l.lvlTxtHigh) + (an.threes.length && an.sum <= 8 ? ' ' + fill(l.lvlCrit, { l: list(an.threes) }) : '') + '</p>';
     } else lvl += '<p class="tag">' + fill(l.lvlMissing, { l: list(an.miss) }) + '</p>';
     var bal;
     if (an.complete) {
       var o = { k: an.kn, s: an.stS }, bp = (an.d + 2) / 4 * 100;
       bal = '<div class="bal" role="img" aria-label="' + esc(l.structW + ' ' + an.stS + ', ' + l.knowW + ' ' + an.kn) + '"><span class="mid"></span><span class="mk" style="left:' + bp + '%"></span></div>' +
         '<div class="scale-l"><span class="st-c">' + l.structW + ' ' + an.stS + '</span><span class="kn-c">' + l.knowW + ' ' + an.kn + '</span></div>' +
-        '<p>' + (an.d > 0 ? fill(l.balK, o) : an.d < 0 ? fill(l.balS, o) : fill(l.balE, o)).replace(/ \(.*\)\./, '.') + ' <span class="tag">' + l.recta[an.pattern] + '. ' + l.balTag + '</span></p>';
+        '<p><b>' + (an.d > 0 ? l.balHeadK : an.d < 0 ? l.balHeadS : l.balHeadE) + '</b></p><p>' + alignText(an) + '</p>';
     } else bal = '<p class="tag">' + l.balWait + '</p>';
-    return '<section class="rc"><h3>' + l.hLevel2 + (hs ? '<span class="hash">#' + hs + '</span>' : '') + '</h3>' + lvl + '</section>' +
-      '<section class="rc"><h3>' + l.hBal2 + '</h3>' + bal + '</section>' +
+    return '<section class="rc"><h3>' + l.hLevel2 + '</h3>' + lvl + '</section>' +
+      '<section class="rc"><h3>' + l.hBal2 + ' <button type="button" class="qm tip-l" aria-label="' + esc(l.balTip) + '" data-tip="' + esc(l.balTip) + '">?</button></h3>' + bal + '</section>' +
       '<section class="rc"><h3>' + l.hFoco2 + '</h3>' + focoHTML(an) + '</section>';
+  }
+  function alignText(an) {
+    var l = L(), d = function (k) { return an.V[k] === 'r' ? '1*' : String(an.V[k]); };
+    if (an.pattern === 'horizontal') return fill(l.alignOne, { a: 'Ownership', b: 'Constraints', x: d('OW'), y: d('CO') });
+    if (an.pattern === 'vertical') return fill(l.alignOne, { a: 'Over-reliance', b: 'Uncertainty', x: d('OR'), y: d('UN') });
+    if (an.pattern === 'inclined') return fill(l.alignBoth, { a: d('OW'), b: d('CO'), c: d('OR'), d: d('UN') });
+    return l.alignNone;
   }
   function readingsHTML(an) {
     var l = L(); if (an.st === 'empty') return '';
