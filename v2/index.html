@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gray Zones Mapper · v2 (versión de prueba)</title>
+<meta name="description" content="Gray Zones Mapper v2: matriz de zonas grises con diario de decisiones. Versión de prueba.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101214">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+/* Tokens: paletas-gaudi/paleta-B-v1.4/palette.json (sha256 e2ef75f5…0dcaa571), paleta B «Grafito y niebla». */
+:root,[data-theme="dark"]{
+  --bg:#101214;--surface:#171A1D;--surface-2:#1F2327;--border:#363B41;--border-strong:#6E757D;
+  --text:#F0ECE3;--text-2:#BAB7AF;--text-3:#908D86;--accent:#D2A04E;--accent-text:#D9AB62;--on-accent:#101214;--focus:#FFF8EA;
+  --band-1:#E9E7E2;--band-2:#A9A8A4;--band-3:#5E6064;--band-4:#2B2E32;--on-band-1:#101214;--on-band-2:#101214;--on-band-3:#F0ECE3;--on-band-4:#F0ECE3;
+  --loss:#EE6B56;--know:#AEB8F2;--struct:#AFCB9C;--ok:#C9CCC4;--provisional:#7DCFE0;--por-confirmar:#7DCFE0;--no-consensus:#E8A0C8;
+  --pattern-pending:#BAB7AF;--mitigation:#59B26D;--diagonal:#908D86;--axis:#BAB7AF;--axis-text:#BAB7AF;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#F3F2EE;--surface:#FBFAF8;--surface-2:#E8E7E2;--border:#D2D0CA;--border-strong:#80807B;
+  --text:#121416;--text-2:#43464A;--text-3:#5C5F63;--accent:#94661C;--accent-text:#87591A;--on-accent:#FFFFFF;--focus:#121416;
+  --band-1:#FFFFFF;--band-2:#CCCBC6;--band-3:#8B8C8E;--band-4:#44474B;--on-band-1:#121416;--on-band-2:#121416;--on-band-3:#121416;--on-band-4:#F3F2EE;
+  --loss:#B8362A;--know:#4B4FB0;--struct:#4D6B3A;--ok:#4F5357;--provisional:#1B6A7A;--por-confirmar:#1B6A7A;--no-consensus:#9A3570;
+  --pattern-pending:#43464A;--mitigation:#29543B;--diagonal:#5C5F63;--axis:#43464A;--axis-text:#43464A;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:var(--accent-text)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(16px,env(safe-area-inset-left,0px));max-width:1200px;margin:0 auto}
+.brand{font-weight:700;letter-spacing:.01em;text-decoration:none;color:var(--text)}
+.brand small{font-weight:500;color:var(--text-3);margin-left:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:14px;color:var(--text);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--border-strong)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn.small{padding:4px 9px;font-size:13px}
+.btn.danger{color:var(--loss)}
+.intro{color:var(--text-2);max-width:780px;margin:2px 0 14px}
+.intro strong{color:var(--text)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.setup{display:grid;grid-template-columns:1fr auto;gap:14px 20px;align-items:end}
+.field label,.flabel{display:block;font-size:13px;color:var(--text-2);margin-bottom:4px}
+.field input[type=text],.field select,.el input[type=text],.el select,.note input,textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 11px}
+.hint{font-size:13px;color:var(--text-3)}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:9px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:8px 14px;font-size:14px;color:var(--text-2)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.fogrow{display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.fogrow select{width:auto;min-width:90px}
+details.maps summary{cursor:pointer;font-weight:600}
+.maplist{list-style:none;margin:10px 0;padding:0}
+.maplist li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding:7px 0;flex-wrap:wrap}
+.maplist li.cur{font-weight:600}
+.maplist .mt{flex:1;min-width:180px}
+.maplist .mc{font-variant-numeric:tabular-nums;color:var(--text-2);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#banners .banner{border:1px solid var(--border-strong);background:var(--surface);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+#banners .banner p{margin:0 0 8px}
+#banners .banner p:last-child{margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:22px;align-items:start}
+.lens{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.lens-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lens-name{font-weight:700;font-size:17px}
+.lens-name .gl{font-weight:500;color:var(--text-2)}
+.chip{font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.chip.know{color:var(--know)}.chip.struct{color:var(--struct)}
+.axis-note{font-size:12px;color:var(--text-3)}
+.q{font-size:18px;font-weight:600;margin:8px 0 10px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.opt:hover{border-color:var(--border-strong)}
+.opt input{margin-top:3px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.opt .n{font-weight:700;min-width:22px}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.opt.star{border-style:dashed}
+.crit-ref{list-style:none;padding:0;margin:0 0 10px;font-size:14px;color:var(--text-2)}
+.crit-ref li{display:flex;gap:8px;padding:4px 8px;border-radius:6px}
+.crit-ref li.on{color:var(--text);background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:600}
+.crit-ref .n{font-weight:700;min-width:20px}
+.note{margin-top:6px}
+.note label{display:block;font-size:13px;color:var(--text-2);margin-bottom:4px}
+.computed{font-weight:600;margin:6px 0 8px}
+.computed.none{color:var(--provisional)}
+.el{border:1px solid var(--border);border-left:4px solid var(--border-strong);border-radius:8px;padding:10px;margin-bottom:10px;background:var(--surface-2)}
+.el[data-st="dec"]{border-left-color:var(--ok)}
+.el[data-st="pend"]{border-left-color:var(--pattern-pending)}
+.el[data-st="crit"]{border-left-color:var(--loss)}
+.el .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.el .full{grid-column:1/-1}
+.el input[type=text],.el select{background:var(--surface)}
+.el label.cb{display:flex;gap:8px;align-items:center;font-size:14px}
+.el label.cb input{accent-color:var(--accent);width:17px;height:17px}
+.el .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.st{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.st.dec{color:var(--ok)}
+.st.pend{color:var(--text-2)}
+.st.pend::before{content:"";width:14px;height:12px;border:1px solid var(--pattern-pending);background:repeating-linear-gradient(45deg,var(--pattern-pending) 0 1px,transparent 1px 4px)}
+.st.crit{color:var(--loss)}
+.st.crit::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--loss)}
+.miss{font-size:12.5px;color:var(--text-3)}
+.reviewed{margin-top:4px}
+.look{margin-top:8px;font-size:14px;color:var(--provisional);font-weight:600}
+.scbadge{font-size:13px;color:var(--no-consensus);margin-top:6px}
+.result{position:sticky;top:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.mapbox svg{width:100%;height:auto;display:block}
+.code{font-size:30px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;margin:4px 0 0}
+.hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--text-3)}
+.bands{display:flex;gap:6px;margin:14px 0 10px}
+.bw{flex:1;padding:5px;display:flex}
+.bw.lc{background:
+  linear-gradient(var(--border-strong),var(--border-strong)) left top/12px 2.5px no-repeat,
+  linear-gradient(var(--border-strong),var(--border-strong)) left top/2.5px 12px no-repeat,
+  linear-gradient(var(--border-strong),var(--border-strong)) right top/12px 2.5px no-repeat,
+  linear-gradient(var(--border-strong),var(--border-strong)) right top/2.5px 12px no-repeat,
+  linear-gradient(var(--border-strong),var(--border-strong)) left bottom/12px 2.5px no-repeat,
+  linear-gradient(var(--border-strong),var(--border-strong)) left bottom/2.5px 12px no-repeat,
+  linear-gradient(var(--border-strong),var(--border-strong)) right bottom/12px 2.5px no-repeat,
+  linear-gradient(var(--border-strong),var(--border-strong)) right bottom/2.5px 12px no-repeat}
+.band{flex:1;min-height:46px;border-radius:6px;border:1.5px solid var(--border-strong);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:5px 3px;text-align:center}
+.band .lb{padding:1px 4px;border-radius:4px;white-space:nowrap;font-size:12px}
+.b0{background:var(--band-1);color:var(--on-band-1)}.b0 .lb{background:var(--band-1)}
+.b1{background:var(--band-2);color:var(--on-band-2)}.b1 .lb{background:var(--band-2)}
+.b2{background:var(--band-3);color:var(--on-band-3)}.b2 .lb{background:var(--band-3)}
+.b3{background-color:var(--band-4);color:var(--on-band-4);background-image:repeating-linear-gradient(45deg,var(--on-band-4) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,var(--on-band-4) 0 1px,transparent 1px 7px)}
+.b3 .lb{background:var(--band-4)}
+.band.empty{background:transparent!important;background-image:none!important;color:var(--text-2)}
+.band.empty .lb{background:transparent}
+.band.active{outline:3px solid var(--accent);outline-offset:2px;font-weight:700}
+.band.prov{box-shadow:0 0 0 1.75px var(--provisional),0 0 0 5.25px var(--surface),0 0 0 7px var(--provisional);font-weight:700}
+.band.prov.hs{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--pattern-pending) 55%,transparent) 0 1.5px,transparent 1.5px 8px)}
+.band.prov .pw{font-size:11px;font-weight:600}
+.band.tc{background:transparent;color:var(--por-confirmar);border:2px solid var(--por-confirmar);box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5.5px var(--por-confirmar);font-weight:700}
+.band.tc .lb{background:transparent}
+.verdict{font-size:15px;margin:8px 0 12px;min-height:22px}
+.readings{border-top:1px solid var(--border);padding-top:8px;font-size:14.5px}
+.readings h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin:10px 0 4px}
+.readings p{margin:0 0 6px}
+.readings ul{margin:0 0 8px;padding-left:18px}
+.readings li{margin-bottom:4px}
+.tag{font-size:12px;color:var(--text-3)}
+.crit-dot{color:var(--loss);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.toast{font-size:13px;color:var(--mitigation);min-height:18px;margin-top:6px}
+section.block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin:4px 0 18px}
+section.block h2{font-size:19px;margin:0 0 6px}
+.fbq{margin:12px 0}
+.fbq p{margin:0 0 6px;font-weight:600}
+.fbq label{display:inline-flex;gap:6px;align-items:center;margin:0 14px 6px 0;font-size:15px}
+.fbq input{accent-color:var(--accent);width:17px;height:17px}
+textarea{min-height:80px}
+.legend{font-size:14px;color:var(--text-2)}
+footer{color:var(--text-3);font-size:13px;padding:16px max(16px,env(safe-area-inset-left,0px)) 96px;max-width:1200px;margin:0 auto}
+footer p{margin:4px 0}
+.bottombar{display:none}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;overflow:auto;padding:20px 12px}
+.modal.open{display:block}
+.modal-actions{max-width:840px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end}
+.ficha{background:var(--surface);color:var(--text);max-width:840px;margin:0 auto;border-radius:10px;padding:24px;border:1px solid var(--border)}
+.f-head{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--text);padding-bottom:8px;margin-bottom:10px}
+.f-head .t{font-weight:800;letter-spacing:.04em}
+.f-flag{font-weight:800;letter-spacing:.06em;color:var(--por-confirmar);border:2px solid var(--por-confirmar);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4.5px var(--por-confirmar);padding:8px 12px;margin:8px 0}
+.f-grid{display:grid;grid-template-columns:290px 1fr;gap:18px;margin-top:10px}
+.f-grid svg{width:100%;height:auto}
+.ficha h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin:14px 0 4px}
+.ficha table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+.ficha td,.ficha th{border-top:1px solid var(--border);padding:5px 4px;text-align:left;vertical-align:top}
+.f-foot{font-size:12px;color:var(--text-2);border-top:2px solid var(--text);margin-top:14px;padding-top:8px}
+.f-foot p{margin:3px 0}
+/* SVG del mapa */
+.m-grid{stroke:var(--border-strong);stroke-width:1.25;fill:none}
+.m-frame{stroke:var(--border-strong);stroke-width:2;fill:none}
+.m-diag{stroke:var(--diagonal);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:0 6;fill:none}
+.m-mit{stroke:var(--mitigation);stroke-width:3;fill:none}
+.m-mit-head{fill:var(--mitigation)}
+.m-mit-t{fill:var(--mitigation);font-size:13px;font-weight:600}
+.m-line{stroke:var(--accent);stroke-width:7;stroke-linecap:round}
+.m-pt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.m-pt-t{fill:var(--on-accent);font-weight:800;font-size:15px}
+.m-ok{fill:var(--ok);font-weight:700;font-size:17px}
+.m-no{fill:var(--loss);font-weight:700;font-size:17px}
+.m-ax{fill:var(--axis-text);font-size:12.5px}
+.m-g-know{fill:var(--know);font-weight:700;font-size:11px}
+.m-g-struct{fill:var(--struct);font-weight:700;font-size:11px}
+.m-tick{fill:var(--axis-text);font-size:12px}
+.m-tick.on{fill:var(--accent-text);font-weight:800;font-size:14px}
+@media (max-width:920px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .result{position:static}
+  .setup{grid-template-columns:1fr}
+  .bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px max(10px,env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px}
+  .bottombar .bc{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+  .f-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){.el .g{grid-template-columns:1fr}.band .lb{white-space:normal}.bands{gap:3px}.bw{padding:4px}.code{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  /* La ficha impresa o en PDF sale siempre en tema claro (J-29). */
+  :root,[data-theme]{
+    --bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#E8E7E2;--border:#D2D0CA;--border-strong:#80807B;
+    --text:#121416;--text-2:#43464A;--text-3:#5C5F63;--accent:#94661C;--accent-text:#87591A;--on-accent:#FFFFFF;
+    --band-1:#FFFFFF;--band-2:#CCCBC6;--band-3:#8B8C8E;--band-4:#44474B;--on-band-1:#121416;--on-band-2:#121416;--on-band-3:#121416;--on-band-4:#F3F2EE;
+    --loss:#B8362A;--know:#4B4FB0;--struct:#4D6B3A;--ok:#4F5357;--provisional:#1B6A7A;--por-confirmar:#1B6A7A;--no-consensus:#9A3570;
+    --pattern-pending:#43464A;--mitigation:#29543B;--diagonal:#5C5F63;--axis:#43464A;--axis-text:#43464A;color-scheme:light}
+  body{background:#fff}
+  header.top,.wrap,footer,.bottombar,.modal-actions{display:none!important}
+  .modal{display:block!important;position:static;background:none;padding:0;overflow:visible}
+  .ficha{border:0;padding:0;max-width:none;border-radius:0}
+  .f-grid{grid-template-columns:250px 1fr}
+  .band,.bw,.m-pt{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr,.f-grid{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Gray Zones Mapper <small data-i18n="badge"></small></a>
+  <div class="tools">
+    <button class="btn" id="langBtn" type="button" aria-label="Language / Idioma">EN</button>
+    <button class="btn" id="themeBtn" type="button" data-i18n="theme"></button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="banners" role="region" aria-live="polite"></div>
+  <p class="intro" data-i18n-html="intro"></p>
+
+  <div class="panel">
+    <div class="setup">
+      <div class="field">
+        <label for="title" data-i18n="titleLabel"></label>
+        <input id="title" type="text" maxlength="140" autocomplete="off">
+        <div class="hint" data-i18n="titleHint"></div>
+      </div>
+      <div>
+        <span class="flabel" id="modeLabel" data-i18n="modeLabel"></span>
+        <div class="seg" role="group" aria-labelledby="modeLabel">
+          <button type="button" id="modeQ" aria-pressed="true" data-i18n="modeQ"></button>
+          <button type="button" id="modeD" aria-pressed="false" data-i18n="modeD"></button>
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="modeHelp"></p>
+    <div class="fogrow">
+      <div class="field">
+        <label for="fogBefore" data-i18n="fogBefore"></label>
+        <select id="fogBefore"></select>
+      </div>
+      <span class="hint" data-i18n="fogScale"></span>
+    </div>
+    <details class="maps" id="mapsBox">
+      <summary data-i18n="myMaps"></summary>
+      <p class="hint" id="storeNote"></p>
+      <ul class="maplist" id="mapList"></ul>
+      <div class="row">
+        <button class="btn small" type="button" id="newMapBtn" data-i18n="newMap"></button>
+        <button class="btn small" type="button" id="exportBtn" data-i18n="exportAll"></button>
+        <label class="btn small" for="importFile"><span data-i18n="importF"></span></label>
+        <input class="sr" type="file" id="importFile" accept="application/json,.json">
+        <button class="btn small danger" type="button" id="wipeBtn" data-i18n="wipe"></button>
+      </div>
+      <h3 class="flabel" style="margin-top:14px" data-i18n="history"></h3>
+      <ul class="maplist" id="histList"></ul>
+    </details>
+  </div>
+
+  <div class="layout">
+    <main id="lenses"></main>
+    <aside class="result" id="result">
+      <div class="mapbox" id="map"></div>
+      <div class="code" id="code"></div>
+      <div class="hash" id="hash"></div>
+      <div class="bands" id="bands"></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <div class="readings" id="readings"></div>
+      <div class="field" style="margin-top:10px">
+        <label for="fogAfter" data-i18n="fogAfter"></label>
+        <select id="fogAfter"></select>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="fichaBtn" type="button" data-i18n="seeFicha"></button>
+        <button class="btn" id="copyBtn" type="button" data-i18n="copy"></button>
+        <button class="btn" id="versionBtn" type="button" data-i18n="saveVersion"></button>
+        <button class="btn" id="newMapBtn2" type="button" data-i18n="newMap"></button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </aside>
+  </div>
+
+  <section class="block" id="feedback">
+    <h2 data-i18n="fbTitle"></h2>
+    <p class="hint" data-i18n="fbIntro"></p>
+    <form name="gz-feedback" id="fbForm" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="gz-feedback">
+      <p hidden><label>No rellenar: <input name="bot-field"></label></p>
+      <input type="hidden" name="code" id="fbCode">
+      <input type="hidden" name="mode" id="fbMode">
+      <input type="hidden" name="fog_before" id="fbFogB">
+      <input type="hidden" name="fog_after" id="fbFogA">
+      <input type="hidden" name="lang" id="fbLang">
+      <input type="hidden" name="scale" value="v2">
+      <div class="fbq"><p data-i18n="fq1"></p>
+        <label><input type="radio" name="q1" value="si" required><span data-i18n="yes"></span></label>
+        <label><input type="radio" name="q1" value="un-poco"><span data-i18n="abit"></span></label>
+        <label><input type="radio" name="q1" value="no"><span data-i18n="no"></span></label></div>
+      <div class="fbq"><p data-i18n="fq2"></p>
+        <label><input type="radio" name="q2" value="si" required><span data-i18n="yes"></span></label>
+        <label><input type="radio" name="q2" value="no"><span data-i18n="no"></span></label></div>
+      <div class="fbq"><p data-i18n="fq3"></p>
+        <label><input type="radio" name="q3" value="si" required><span data-i18n="yes"></span></label>
+        <label><input type="radio" name="q3" value="no"><span data-i18n="no"></span></label>
+        <label><input type="radio" name="q3" value="no-entendido"><span data-i18n="notUnderstood"></span></label></div>
+      <div class="fbq"><p><label for="fbComment" data-i18n="fq4"></label></p>
+        <textarea id="fbComment" name="comment" maxlength="600"></textarea></div>
+      <p class="hint" id="fbCodeShow"></p>
+      <button class="btn primary" type="submit" data-i18n="send"></button>
+      <span class="toast" id="fbStatus" role="status"></span>
+    </form>
+  </section>
+
+  <section class="block">
+    <h2 data-i18n="howTitle"></h2>
+    <div class="legend" data-i18n-html="howBody"></div>
+  </section>
+</div>
+
+<footer>
+  <p data-i18n="foot1"></p>
+  <p data-i18n="foot2"></p>
+  <p>© José Luis Sanz Bretón · Gray Zones Mapper · <a href="/legal/" id="legalLink" data-i18n="legal"></a></p>
+</footer>
+
+<div class="bottombar" id="bottombar">
+  <span class="bc" id="bbCode">–·– | –·–</span>
+  <span id="bbBand" class="hint"></span>
+  <button class="btn" type="button" id="bbGo" data-i18n="seeResult"></button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+  <div class="modal-actions">
+    <button class="btn primary" id="printBtn" type="button" data-i18n="print"></button>
+    <button class="btn" id="closeBtn" type="button" data-i18n="close"></button>
+  </div>
+  <div class="ficha" id="ficha"></div>
+</div>
+
+<script src="/site.js" defer></script>
+<script src="/v2/db.js?v=1" defer></script>
+<script src="/v2/app.js?v=1" defer></script>
+</body>
+</html>
