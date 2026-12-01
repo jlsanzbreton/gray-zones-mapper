@@ -2,7 +2,7 @@
 // Páginas: primero red, y si no hay conexión, la copia guardada.
 // Recursos estáticos (incluida la fuente): primero caché, y se actualizan en segundo plano.
 // Al cambiar cualquier archivo precacheado, sube VERSION para forzar la renovación.
-const VERSION = 'gzm-v8';
+const VERSION = 'gzm-v13';
 const PRECACHE = [
   '/',
   '/app/',
@@ -10,7 +10,9 @@ const PRECACHE = [
   '/fonts/inter-latin-wght-normal.woff2',
   '/manifest.webmanifest',
   '/site.js',
-  '/app/app.js',
+  '/theme.js',
+  '/app/app.js?v=17',
+  '/app/db.js?v=2',
   '/icons/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
