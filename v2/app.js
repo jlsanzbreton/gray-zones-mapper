@@ -14,15 +14,17 @@
   /* ===== Textos ES / EN (pendientes de revisión) ===== */
   var T = {
     es: {
-      badge: 'v2 · versión de prueba', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
+      badge: 'v2 · versión de prueba',
+      titlePh: 'Escribe aquí la decisión que vas a mapear', titleTip: 'Opcional. Se guarda solo en tu dispositivo y sale en la ficha; nunca va en el enlace. Usa roles, no nombres de personas.',
+      legend: '<b>1</b> decidido · <b>2</b> pendientes · <b>3</b> crítico sin decidir', fbOpen: '¿Te ha servido? Danos tu opinión',
+      prev: '← Anterior', next: 'Siguiente →', lensOf: 'Lente {i} de 4', themeL: 'Tema claro', themeD: 'Tema oscuro', themeS: 'Como el sistema',
+      openMark: 'abierto', mapsEmptyTitle: 'Aquí aparecerán tus mapas.', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
       intro: 'Piensa en <strong>una decisión concreta</strong>. En cada lente, la pregunta te ayuda a <strong>encontrar</strong> cosas; la cifra dice cuánto queda <strong>sin decidir</strong>. No cuenta cuántas cosas encuentras, sino si están decididas. <strong>Crítico</strong> = si falla, tumba la decisión.',
       titleLabel: 'Decisión que vas a mapear (opcional)', titleHint: 'Solo en tu dispositivo y en la ficha. Nunca va en el enlace. Usa roles, no nombres de personas.',
-      modeLabel: 'Modo', modeQ: 'Rápido (a ojo)', modeD: 'Con diario',
+      modeLabel: 'Modo', modeQ: 'Rápido', modeD: 'Con diario',
       helpQ: 'Rápido: eliges la cifra de cada lente leyendo los criterios. Unos 2 minutos.',
       helpD: 'Con diario: apuntas cada cosa que encuentras, con su decisión y su dueño, y la cifra de la lente sale sola.',
-      fogBefore: 'Niebla antes de mapear (opcional): ¿cuánta sientes ahora?', fogAfter: 'Niebla después de mapear (opcional)',
-      fogScale: '1 = lo veo claro · 7 = no veo nada. Es una sensación: no entra en el código.',
-      myMaps: 'Mis mapas (guardados en este dispositivo)', newMap: 'Nuevo mapa', open: 'Abrir', delMap: 'Borrar',
+      myMaps: 'Mis mapas', newMap: 'Nuevo mapa', open: 'Abrir', delMap: 'Borrar',
       exportAll: 'Exportar (JSON)', importF: 'Importar (JSON)', wipe: 'Borrar todo', history: 'Historial de este mapa',
       restore: 'Restaurar', noMaps: 'Todavía no hay mapas guardados.', noHist: 'Sin versiones guardadas. Se guarda una al imprimir la ficha o con «Guardar versión».',
       storeNote: 'Se guarda solo en este navegador y este dispositivo; nadie más lo ve. Exporta si quieres una copia o pasarlo a otro dispositivo.',
@@ -83,17 +85,16 @@
       rescore: 'Puntuar de nuevo con la escala v2', example: 'Ver un ejemplo', badCode: 'No reconocemos el código del enlace.', startEmpty: 'Empezar vacía',
       fromLink: 'Mapa abierto desde un enlace. No se guarda hasta que cambies algo.', fromLinkD: 'Mapa abierto desde un enlace con diario. El diario de quien lo envió no viaja en el enlace: aquí ves solo las cifras. No se guarda hasta que cambies algo.',
       fbTitle: '¿Te ha servido? (opcional, 30 segundos)',
-      fbIntro: 'Se envían solo tu código, el modo, la niebla (si la marcaste) y tus respuestas. No pedimos email ni nombre, y no usamos cookies. Por favor, no escribas nombres de personas ni datos confidenciales en el comentario.',
+      fbIntro: 'Se envían solo tu código, el modo y tus respuestas. No pedimos email ni nombre, y no usamos cookies. Por favor, no escribas nombres de personas ni datos confidenciales en el comentario.',
       fq1: '1. ¿El mapa te ha hecho ver algo que no veías?', fq2: '2. ¿Has decidido algo que antes estaba sin decidir?', fq3: '3. ¿La recta y el Balance te han dicho algo útil?', fq4: '4. Comentario (opcional)',
       yes: 'Sí', no: 'No', abit: 'Un poco', notUnderstood: 'No lo he entendido', send: 'Enviar',
       fbCode: 'Se enviará el código: {c}', fbNoCode: 'Aún no hay código: se enviará vacío.', fbOk: 'Gracias. Recibido.', fbErr: 'No se ha podido enviar. Inténtalo más tarde.',
       howTitle: 'Cómo se lee',
-      howBody: '<p><b>Criterio común:</b> 1 = todo lo encontrado está decidido · 2 = hay pendientes · 3 = hay algo crítico sin decidir. Decidir es reducir (con una acción), mitigar (plan B) o aceptar conscientemente, y necesita un dueño (un rol).</p><p><b>Con diario,</b> un elemento está decidido si tiene decisión y dueño (y, si es crítico, qué pasa si falla). La cifra de la lente sale sola: algún crítico sin decidir = 3; algún pendiente = 2; todo decidido = 1.</p><p><b>El mapa:</b> el punto 1 cruza Ownership (horizontal) con Over-reliance (vertical); el punto 2 cruza Constraints con Uncertainty. «ok» abajo a la izquierda; «No» arriba a la derecha. La diagonal punteada es el camino de mitigación.</p><p><b>Bandas:</b> manda la peor lente. Ningún 3 y algún 2 = Gris claro; un 3 = Gris oscuro; dos o más 3 = Niebla. Un 1111 puntuado a ojo queda «Por confirmar» hasta revisar cada lente con una línea.</p><p><b>Balance y recta</b> son hipótesis de trabajo: conocimiento (Over-reliance, Uncertainty) frente a estructura (Ownership, Constraints). Están por comprobar con casos reales.</p><p>1* = revisado sin elementos.</p>',
+      howBody: '<p>Piensa en una decisión concreta. En cada lente, la pregunta te ayuda a encontrar cosas; la cifra dice cuánto queda sin decidir. No cuenta cuántas cosas encuentras, sino si están decididas. Crítico = si falla, tumba la decisión.</p><p><b>Modos:</b> en Rápido eliges la cifra leyendo los criterios (unos 2 minutos). Con diario apuntas cada cosa que encuentras, con su decisión y su dueño, y la cifra sale sola.</p><p><b>Criterio común:</b> 1 = todo lo encontrado está decidido · 2 = hay pendientes · 3 = hay algo crítico sin decidir. Decidir es reducir (con una acción), mitigar (plan B) o aceptar conscientemente, y necesita un dueño (un rol).</p><p><b>Con diario,</b> un elemento está decidido si tiene decisión y dueño (y, si es crítico, qué pasa si falla). La cifra de la lente sale sola: algún crítico sin decidir = 3; algún pendiente = 2; todo decidido = 1.</p><p><b>El mapa:</b> el punto 1 cruza Ownership (horizontal) con Over-reliance (vertical); el punto 2 cruza Constraints con Uncertainty. «ok» abajo a la izquierda; «No» arriba a la derecha. La diagonal punteada es el camino de mitigación.</p><p><b>Bandas:</b> manda la peor lente. Ningún 3 y algún 2 = Gris claro; un 3 = Gris oscuro; dos o más 3 = Niebla. Un 1111 puntuado a ojo queda «Por confirmar» hasta revisar cada lente con una línea.</p><p><b>Balance y recta</b> son hipótesis de trabajo: conocimiento (Over-reliance, Uncertainty) frente a estructura (Ownership, Constraints). Están por comprobar con casos reales.</p><p>1* = revisado sin elementos.</p>',
       foot1: 'Heurística para ordenar la conversación, no una medida: mide si hay decisión, no si es buena. No evalúa a personas.',
       foot2: 'Sin inteligencia artificial. Tus mapas se guardan solo en este navegador. Si envías el feedback, se guardan el código y tus respuestas, sin datos personales.',
       mapAria: 'Mapa. {p1} {p2}', p1: 'Punto 1: Ownership {x}, Over-reliance {y}.', p2: 'Punto 2: Constraints {x}, Uncertainty {y}.', noPts: 'Sin puntos todavía.', mit: 'mitigación',
       fichaT: 'GRAY ZONES MAPPER · Ficha de decisión', fichaScale: 'escala v2', fichaDec: 'Decisión', fichaMode: 'Modo', fichaModeQ: 'rápido', fichaModeD: 'con diario',
-      fichaFog: 'Niebla (1–7, sensación): {a} antes → {b} después · no es una cifra del código.',
       fichaLines: 'Lo anotado por lente', fichaLens: 'Lente', fichaVal: 'Cifra', fichaNote: 'Línea', fichaCount: 'Elementos por lente: {list}.',
       grpCrit: 'Críticos sin decidir', grpPend: 'Pendientes', grpDec: 'Decididos', fichaAccepted: 'aceptado por',
       flagProv: 'PROVISIONAL · no es un veredicto definitivo', flagTC: 'POR CONFIRMAR · 1111 puntuado a ojo: revisar lente a lente',
@@ -101,15 +102,17 @@
       fichaFoot: 'Interna / Confidencial según el contenido.', and: 'y'
     },
     en: {
-      badge: 'v2 · test version', theme: 'Light / dark', legal: 'Legal notice and privacy',
+      badge: 'v2 · test version',
+      titlePh: 'Write the decision you are mapping here', titleTip: 'Optional. Saved only on your device and shown on the sheet; never in the link. Use roles, not people\'s names.',
+      legend: '<b>1</b> decided · <b>2</b> open items · <b>3</b> critical, undecided', fbOpen: 'Was it useful? Give us your feedback',
+      prev: '← Previous', next: 'Next →', lensOf: 'Lens {i} of 4', themeL: 'Light theme', themeD: 'Dark theme', themeS: 'Same as system',
+      openMark: 'open', mapsEmptyTitle: 'Your maps will appear here.', theme: 'Light / dark', legal: 'Legal notice and privacy',
       intro: 'Think of <strong>one specific decision</strong>. In each lens, the question helps you <strong>find</strong> things; the score says how much is still <strong>undecided</strong>. It does not count how many things you find, only whether they are decided. <strong>Critical</strong> = if it fails, it brings the decision down.',
       titleLabel: 'Decision you are mapping (optional)', titleHint: 'Only on your device and on the sheet. Never in the link. Use roles, not people\'s names.',
-      modeLabel: 'Mode', modeQ: 'Quick (at a glance)', modeD: 'With diary',
+      modeLabel: 'Mode', modeQ: 'Quick', modeD: 'With diary',
       helpQ: 'Quick: you choose each lens\'s score by reading the criteria. About 2 minutes.',
       helpD: 'With diary: you note each thing you find, with its decision and owner, and the lens score works itself out.',
-      fogBefore: 'Fog before mapping (optional): how much do you feel now?', fogAfter: 'Fog after mapping (optional)',
-      fogScale: '1 = I see it clearly · 7 = I can\'t see a thing. It is a feeling: it is not part of the code.',
-      myMaps: 'My maps (saved on this device)', newMap: 'New map', open: 'Open', delMap: 'Delete',
+      myMaps: 'My maps', newMap: 'New map', open: 'Open', delMap: 'Delete',
       exportAll: 'Export (JSON)', importF: 'Import (JSON)', wipe: 'Delete everything', history: 'History of this map',
       restore: 'Restore', noMaps: 'No saved maps yet.', noHist: 'No saved versions. One is saved when you print the sheet or press "Save version".',
       storeNote: 'Saved only in this browser on this device; nobody else sees it. Export if you want a copy or to move it to another device.',
@@ -170,17 +173,16 @@
       rescore: 'Score again on the v2 scale', example: 'See an example', badCode: 'We don\'t recognise the code in this link.', startEmpty: 'Start empty',
       fromLink: 'Map opened from a link. It is not saved until you change something.', fromLinkD: 'Map opened from a link with a diary. The sender\'s diary is never included in links: you only see the scores. It is not saved until you change something.',
       fbTitle: 'Was it useful? (optional, 30 seconds)',
-      fbIntro: 'Only your code, the mode, the fog (if you marked it) and your answers are sent. We don\'t ask for email or name, and we don\'t use cookies. Please don\'t write people\'s names or confidential details in the comment.',
+      fbIntro: 'Only your code, the mode and your answers are sent. We don\'t ask for email or name, and we don\'t use cookies. Please don\'t write people\'s names or confidential details in the comment.',
       fq1: '1. Did the map make you see something you hadn\'t seen?', fq2: '2. Did you decide something that was undecided before?', fq3: '3. Did the line and the Balance tell you anything useful?', fq4: '4. Comment (optional)',
       yes: 'Yes', no: 'No', abit: 'A little', notUnderstood: 'I didn\'t understand it', send: 'Send',
       fbCode: 'Code to be sent: {c}', fbNoCode: 'No code yet: it will be sent empty.', fbOk: 'Thank you. Received.', fbErr: 'It could not be sent. Please try again later.',
       howTitle: 'How to read it',
-      howBody: '<p><b>Common criterion:</b> 1 = everything found is decided · 2 = there are open items · 3 = something critical is undecided. Deciding means reducing (with an action), mitigating (plan B) or consciously accepting, and it needs an owner (a role).</p><p><b>With the diary,</b> an element is decided if it has a decision and an owner (and, if it is critical, what happens if it fails). The lens score works itself out: any critical undecided = 3; any open item = 2; all decided = 1.</p><p><b>The map:</b> point 1 crosses Ownership (horizontal) with Over-reliance (vertical); point 2 crosses Constraints with Uncertainty. "ok" is bottom left; "No" is top right. The dotted diagonal is the mitigation path.</p><p><b>Bands:</b> the worst lens decides. No 3 and some 2 = Light grey; one 3 = Dark grey; two or more 3 = Fog. A 1111 scored at a glance stays "To confirm" until each lens is checked with one line.</p><p><b>Balance and line</b> are working hypotheses: knowledge (Over-reliance, Uncertainty) versus structure (Ownership, Constraints). They are still to be tested on real cases.</p><p>1* = checked, nothing relevant.</p>',
+      howBody: '<p>Think of one specific decision. In each lens, the question helps you find things; the score says how much is still undecided. It does not count how many things you find, only whether they are decided. Critical = if it fails, it brings the decision down.</p><p><b>Modes:</b> in Quick you choose the score by reading the criteria (about 2 minutes). With diary you note each thing you find, with its decision and owner, and the score works itself out.</p><p><b>Common criterion:</b> 1 = everything found is decided · 2 = there are open items · 3 = something critical is undecided. Deciding means reducing (with an action), mitigating (plan B) or consciously accepting, and it needs an owner (a role).</p><p><b>With the diary,</b> an element is decided if it has a decision and an owner (and, if it is critical, what happens if it fails). The lens score works itself out: any critical undecided = 3; any open item = 2; all decided = 1.</p><p><b>The map:</b> point 1 crosses Ownership (horizontal) with Over-reliance (vertical); point 2 crosses Constraints with Uncertainty. "ok" is bottom left; "No" is top right. The dotted diagonal is the mitigation path.</p><p><b>Bands:</b> the worst lens decides. No 3 and some 2 = Light grey; one 3 = Dark grey; two or more 3 = Fog. A 1111 scored at a glance stays "To confirm" until each lens is checked with one line.</p><p><b>Balance and line</b> are working hypotheses: knowledge (Over-reliance, Uncertainty) versus structure (Ownership, Constraints). They are still to be tested on real cases.</p><p>1* = checked, nothing relevant.</p>',
       foot1: 'A heuristic to structure the conversation, not a measurement: it shows whether there is a decision, not whether it is a good one. It does not assess people.',
       foot2: 'No artificial intelligence. Your maps are saved only in this browser. If you send feedback, the code and your answers are stored, with no personal data.',
       mapAria: 'Map. {p1} {p2}', p1: 'Point 1: Ownership {x}, Over-reliance {y}.', p2: 'Point 2: Constraints {x}, Uncertainty {y}.', noPts: 'No points yet.', mit: 'mitigation',
       fichaT: 'GRAY ZONES MAPPER · Decision sheet', fichaScale: 'v2 scale', fichaDec: 'Decision', fichaMode: 'Mode', fichaModeQ: 'quick', fichaModeD: 'with diary',
-      fichaFog: 'Fog (1–7, feeling): {a} before → {b} after · not a score in the code.',
       fichaLines: 'Notes by lens', fichaLens: 'Lens', fichaVal: 'Score', fichaNote: 'Line', fichaCount: 'Elements per lens: {list}.',
       grpCrit: 'Critical, undecided', grpPend: 'Open items', grpDec: 'Decided', fichaAccepted: 'accepted by',
       flagProv: 'PROVISIONAL · not a final verdict', flagTC: 'TO CONFIRM · 1111 scored at a glance: check lens by lens',
@@ -206,7 +208,7 @@
   function blankMap() {
     var lenses = {};
     K.forEach(function (k) { lenses[k] = { q: null, note: '', reviewed: false, reason: '' }; });
-    return { id: uid(), format: 'gz-mapa', v: 2, title: '', mode: 'q', lenses: lenses, elements: [], fogBefore: null, fogAfter: null,
+    return { id: uid(), format: 'gz-mapa', v: 2, title: '', mode: 'q', lenses: lenses, elements: [],
       sc: {}, linkConfirmed: false, created: Date.now(), updated: Date.now() };
   }
   var cur = blankMap();
@@ -288,36 +290,60 @@
   function dig(an, k) { var x = an.V[k]; return x === null ? '–' : x === 'r' ? '1*' : String(x) + (cur.sc[k] ? '~' : ''); }
   function codeStr(an) { return dig(an, 'OR') + '·' + dig(an, 'OW') + ' | ' + dig(an, 'UN') + '·' + dig(an, 'CO'); }
 
-  /* ===== Mapa SVG (capas: márgenes y rejilla · diagonal · flecha · recta · puntos) ===== */
+  /* ===== Mapa SVG (lámina 6, alternativa A) =====
+     Capas: 1 márgenes (escala de los ejes y nombres), celdas, «ok»/«No», rejilla y marco · 2 diagonal ·
+     3 flecha de mitigación · 4 recta · 5 puntos. Ejes: flecha gris que engrosa de 1 a 3, punta en chevron abierto. */
   var mapSeq = 0;
   function mapSVG(an) {
     var id = 'gzm' + (++mapSeq), l = L();
-    var X0 = 70, Y0 = 40, C = 96, W = X0 + 3 * C + 62, H = Y0 + 3 * C + 60;
-    var gx = function (g) { return X0 + g * C; }, gy = function (g) { return Y0 + 3 * C - g * C; };
+    var X0 = 86, Y0 = 78, C = 100, X3 = X0 + 3 * C, Y3 = Y0 + 3 * C, W = X3 + 86, H = Y3 + 80;
+    var gx = function (g) { return X0 + g * C; }, gy = function (g) { return Y3 - g * C; };
     var n = function (k) { return an.V && an.V[k] !== null && an.V[k] !== undefined ? num(an.V[k]) : null; };
+    var W0 = 1.2, W1 = 2.8, TK = [1, 1.5, 2], FS = [12, 13, 14.5], FW = [400, 500, 700];
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(ariaMap(an)) + '" xmlns="http://www.w3.org/2000/svg">' +
       '<defs><marker id="' + id + 'h" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-mit-head"/></marker></defs>';
-    s += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + 3 * C + '" height="' + 3 * C + '" class="m-frame"/>';
+    function hArrow(y, xs, xe, numY) {
+      var o = '<polygon class="m-arr" points="' + xs + ',' + (y - W0 / 2) + ' ' + xe + ',' + (y - W1 / 2) + ' ' + xe + ',' + (y + W1 / 2) + ' ' + xs + ',' + (y + W0 / 2) + '"/>';
+      o += '<polyline class="m-chev" points="' + (xe - 6) + ',' + (y - 5) + ' ' + (xe + 2) + ',' + y + ' ' + (xe - 6) + ',' + (y + 5) + '"/>';
+      for (var v = 1; v <= 3; v++) {
+        var x = gx(v - 0.5);
+        o += '<line class="m-tk" x1="' + x + '" y1="' + (y - 4) + '" x2="' + x + '" y2="' + (y + 4) + '" stroke-width="' + TK[v - 1] + '"/>';
+        o += '<text class="m-num" x="' + x + '" y="' + numY + '" text-anchor="middle" font-size="' + FS[v - 1] + '" font-weight="' + FW[v - 1] + '">' + v + '</text>';
+      }
+      return o;
+    }
+    function vArrow(x, ys, ye, numX, anchor) {
+      var o = '<polygon class="m-arr" points="' + (x - W0 / 2) + ',' + ys + ' ' + (x - W1 / 2) + ',' + ye + ' ' + (x + W1 / 2) + ',' + ye + ' ' + (x + W0 / 2) + ',' + ys + '"/>';
+      o += '<polyline class="m-chev" points="' + (x - 5) + ',' + (ye + 6) + ' ' + x + ',' + (ye - 2) + ' ' + (x + 5) + ',' + (ye + 6) + '"/>';
+      for (var v = 1; v <= 3; v++) {
+        var y = gy(v - 0.5);
+        o += '<line class="m-tk" x1="' + (x - 4) + '" y1="' + y + '" x2="' + (x + 4) + '" y2="' + y + '" stroke-width="' + TK[v - 1] + '"/>';
+        o += '<text class="m-num" x="' + numX + '" y="' + (y + 4.5) + '" text-anchor="' + anchor + '" font-size="' + FS[v - 1] + '" font-weight="' + FW[v - 1] + '">' + v + '</text>';
+      }
+      return o;
+    }
+    // capa 1: escala de los ejes y nombres
+    s += hArrow(Y0 - 14, X0 - 4, X3 + 7, Y0 - 24);
+    s += hArrow(Y3 + 14, X0 - 4, X3 + 7, Y3 + 34);
+    s += vArrow(X0 - 14, Y3 + 4, Y0 - 7, X0 - 24, 'end');
+    s += vArrow(X3 + 14, Y3 + 4, Y0 - 7, X3 + 24, 'start');
+    s += '<text x="' + gx(1.5) + '" y="' + (Y0 - 46) + '" text-anchor="middle" class="m-ax">Ownership · <tspan class="m-g-struct">' + l.structS + '</tspan></text>';
+    s += '<text x="' + gx(1.5) + '" y="' + (Y3 + 60) + '" text-anchor="middle" class="m-ax">Constraints · <tspan class="m-g-struct">' + l.structS + '</tspan></text>';
+    s += '<text transform="translate(' + (X0 - 52) + ',' + gy(1.5) + ') rotate(-90)" text-anchor="middle" class="m-ax">Uncertainty · <tspan class="m-g-know">' + l.knowS + '</tspan></text>';
+    s += '<text transform="translate(' + (X3 + 52) + ',' + gy(1.5) + ') rotate(90)" text-anchor="middle" class="m-ax">Over-reliance · <tspan class="m-g-know">' + l.knowS + '</tspan></text>';
+    s += '<text x="' + gx(0.5) + '" y="' + gy(0.18) + '" text-anchor="middle" class="m-ok">ok</text>';
+    s += '<text x="' + gx(2.5) + '" y="' + gy(2.74) + '" text-anchor="middle" class="m-no">No</text>';
     for (var i = 1; i < 3; i++) {
       s += '<line x1="' + gx(i) + '" y1="' + gy(0) + '" x2="' + gx(i) + '" y2="' + gy(3) + '" class="m-grid"/>';
       s += '<line x1="' + gx(0) + '" y1="' + gy(i) + '" x2="' + gx(3) + '" y2="' + gy(i) + '" class="m-grid"/>';
     }
-    s += '<text x="' + gx(0.5) + '" y="' + gy(0.2) + '" text-anchor="middle" class="m-ok">ok</text>';
-    s += '<text x="' + gx(2.5) + '" y="' + gy(2.72) + '" text-anchor="middle" class="m-no">No</text>';
-    for (var v = 1; v <= 3; v++) {
-      var c = gx(v - 0.5), r = gy(v - 0.5);
-      s += '<text x="' + c + '" y="' + (Y0 - 8) + '" text-anchor="middle" class="m-tick' + (n('OW') === v ? ' on' : '') + '">' + v + '</text>';
-      s += '<text x="' + c + '" y="' + (gy(0) + 18) + '" text-anchor="middle" class="m-tick' + (n('CO') === v ? ' on' : '') + '">' + v + '</text>';
-      s += '<text x="' + (X0 - 10) + '" y="' + (r + 4) + '" text-anchor="end" class="m-tick' + (n('UN') === v ? ' on' : '') + '">' + v + '</text>';
-      s += '<text x="' + (gx(3) + 10) + '" y="' + (r + 4) + '" class="m-tick' + (n('OR') === v ? ' on' : '') + '">' + v + '</text>';
-    }
-    s += '<text x="' + gx(1.5) + '" y="' + (Y0 - 24) + '" text-anchor="middle" class="m-ax">Ownership · <tspan class="m-g-struct">' + l.structS + '</tspan></text>';
-    s += '<text x="' + gx(1.5) + '" y="' + (gy(0) + 38) + '" text-anchor="middle" class="m-ax">Constraints · <tspan class="m-g-struct">' + l.structS + '</tspan></text>';
-    s += '<text transform="translate(' + (X0 - 34) + ',' + gy(1.5) + ') rotate(-90)" text-anchor="middle" class="m-ax">Uncertainty · <tspan class="m-g-know">' + l.knowS + '</tspan></text>';
-    s += '<text transform="translate(' + (gx(3) + 34) + ',' + gy(1.5) + ') rotate(90)" text-anchor="middle" class="m-ax">Over-reliance · <tspan class="m-g-know">' + l.knowS + '</tspan></text>';
+    s += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + 3 * C + '" height="' + 3 * C + '" class="m-frame"/>';
+    // capa 2: diagonal punteada
     s += '<line x1="' + gx(0) + '" y1="' + gy(0) + '" x2="' + gx(3) + '" y2="' + gy(3) + '" class="m-diag"/>';
-    s += '<line x1="' + gx(1.95) + '" y1="' + gy(1.95) + '" x2="' + gx(0.7) + '" y2="' + gy(0.7) + '" class="m-mit" marker-end="url(#' + id + 'h)"/>';
-    s += '<text transform="translate(' + (gx(1.1) - 17) + ',' + (gy(1.1) - 17) + ') rotate(-45)" text-anchor="middle" class="m-mit-t">' + l.mit + '</text>';
+    // capa 3: flecha de mitigación
+    s += '<line x1="' + gx(2.05) + '" y1="' + gy(2.05) + '" x2="' + gx(0.68) + '" y2="' + gy(0.68) + '" class="m-mit" marker-end="url(#' + id + 'h)"/>';
+    s += '<text transform="translate(' + (gx(1.2) - 15) + ',' + (gy(1.2) - 15) + ') rotate(-45)" text-anchor="middle" class="m-mit-t">' + l.mit + '</text>';
+    // capas 4 y 5: recta y puntos
     var p1 = (n('OW') !== null && n('OR') !== null) ? [gx(n('OW') - 0.5), gy(n('OR') - 0.5)] : null;
     var p2 = (n('CO') !== null && n('UN') !== null) ? [gx(n('CO') - 0.5), gy(n('UN') - 0.5)] : null;
     var same = p1 && p2 && p1[0] === p2[0] && p1[1] === p2[1];
@@ -358,8 +384,8 @@
       var f = an.miss.length > 1 ? l.falta2 : l.falta1;
       return an.minBand === 0 ? fill(l.incOnly, { falta: f, list: list(an.miss) }) : fill(l.incProv, { band: l.bands[an.minBand], list: list(an.miss) });
     }
-    if (an.st === 'toconfirm') return '<b>' + l.toConfirm + '.</b> ' + l.vTC;
-    var b = an.minBand, head = '<b>' + l.bands[b] + '.</b> ';
+    if (an.st === 'toconfirm') return '<span class="bn">' + l.toConfirm + '.</span> ' + l.vTC;
+    var b = an.minBand, head = '<span class="bn">' + l.bands[b] + '.</span> ';
     if (b === 0) return head + l.v0;
     if (b === 1) return head + l.v1;
     if (b === 2) return head + fill(l.v2, { l: list(an.threes) });
@@ -426,30 +452,31 @@
     return h + '<h3>' + l.hFoco + '</h3>' + focoHTML(an);
   }
 
-  /* ===== Lentes ===== */
+  /* ===== Lentes: pestañas y una lente a la vez ===== */
+  var active = 'OR';
   function decOptions(sel) {
     var l = L();
     return [['', l.decNone], ['reduce', l.decReduce], ['mitigate', l.decMitigate], ['accept', l.decAccept]].map(function (o) {
       return '<option value="' + o[0] + '"' + (sel === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
     }).join('');
   }
+  function stLabel(st) { var l = L(); return st === 'dec' ? '✓ ' + l.stDec : st === 'crit' ? l.stCrit : l.stPend; }
+  function missText(e) { var m = elMissing(e); return m.length ? fill(L().missing, { list: words(m) }) : ''; }
   function elHTML(e) {
     var l = L(), st = elStatus(e), ix = e.id;
-    return '<div class="el" data-eid="' + ix + '" data-st="' + st + '"><div class="g">' +
-      '<div class="full"><label class="sr" for="t-' + ix + '">' + l.elText + '</label><input type="text" id="t-' + ix + '" data-f="text" maxlength="' + MAX_TXT + '" placeholder="' + esc(l.elTextPh) + '" value="' + esc(e.text) + '"></div>' +
+    return '<div class="el" data-eid="' + ix + '" data-st="' + st + '">' +
+      '<label class="sr" for="t-' + ix + '">' + l.elText + '</label><input class="t" type="text" id="t-' + ix + '" data-f="text" maxlength="' + MAX_TXT + '" placeholder="' + esc(l.elTextPh) + '" value="' + esc(e.text) + '">' +
+      '<div class="g">' +
       '<label class="cb full"><input type="checkbox" data-f="critical"' + (e.critical ? ' checked' : '') + '>' + l.elCrit + '</label>' +
-      '<div><label class="flabel" for="d-' + ix + '">' + l.elDec + '</label><select id="d-' + ix + '" data-f="decision">' + decOptions(e.decision) + '</select></div>' +
-      '<div><label class="flabel" for="o-' + ix + '">' + l.elOwner + '</label><input type="text" id="o-' + ix + '" data-f="owner" maxlength="120" placeholder="' + esc(l.elOwnerPh) + '" value="' + esc(e.owner) + '"></div>' +
-      '<div><label class="flabel" for="f-' + ix + '">' + l.elFail + '</label><input type="text" id="f-' + ix + '" data-f="ifFails" maxlength="' + MAX_TXT + '" value="' + esc(e.ifFails) + '"></div>' +
-      '<div><label class="flabel" for="a-' + ix + '">' + l.elAction + '</label><input type="text" id="a-' + ix + '" data-f="action" maxlength="' + MAX_TXT + '" value="' + esc(e.action) + '"></div>' +
+      '<div><label class="fl" for="d-' + ix + '">' + l.elDec + '</label><select id="d-' + ix + '" data-f="decision">' + decOptions(e.decision) + '</select></div>' +
+      '<div><label class="fl" for="o-' + ix + '">' + l.elOwner + '</label><input type="text" id="o-' + ix + '" data-f="owner" maxlength="120" placeholder="' + esc(l.elOwnerPh) + '" value="' + esc(e.owner) + '"></div>' +
+      '<div><label class="fl" for="f-' + ix + '">' + l.elFail + '</label><input type="text" id="f-' + ix + '" data-f="ifFails" maxlength="' + MAX_TXT + '" value="' + esc(e.ifFails) + '"></div>' +
+      '<div><label class="fl" for="a-' + ix + '">' + l.elAction + '</label><input type="text" id="a-' + ix + '" data-f="action" maxlength="' + MAX_TXT + '" value="' + esc(e.action) + '"></div>' +
       '<label class="cb full"><input type="checkbox" data-f="cascade"' + (e.cascade ? ' checked' : '') + '>' + l.elCascade + '</label>' +
-      '<div class="full" data-casc' + (e.cascade ? '' : ' hidden') + '><label class="flabel" for="w-' + ix + '">' + l.elCascadeWhat + '</label><input type="text" id="w-' + ix + '" data-f="cascadeWhat" maxlength="' + MAX_TXT + '" value="' + esc(e.cascadeWhat) + '"></div>' +
-      '</div><div class="foot"><span><span class="st ' + st + '" data-stl>' + stLabel(st) + '</span> <span class="miss" data-miss>' + missText(e) + '</span></span>' +
-      '<button type="button" class="btn small" data-act="del">' + l.del + '</button></div></div>';
+      '<div class="full" data-casc' + (e.cascade ? '' : ' hidden') + '><label class="fl" for="w-' + ix + '">' + l.elCascadeWhat + '</label><input type="text" id="w-' + ix + '" data-f="cascadeWhat" maxlength="' + MAX_TXT + '" value="' + esc(e.cascadeWhat) + '"></div>' +
+      '</div><div class="foot"><span><span class="st ' + st + '" data-stl>' + stLabel(st) + '</span> <span class="miss" data-miss>' + esc(missText(e)) + '</span></span>' +
+      '<button type="button" class="btn ghost xs" data-act="del">' + l.del + '</button></div></div>';
   }
-  function stLabel(st) { var l = L(); return st === 'dec' ? '✓ ' + l.stDec : st === 'crit' ? l.stCrit : l.stPend; }
-  function missText(e) { var m = elMissing(e); return m.length ? esc(fill(L().missing, { list: words(m) })) : ''; }
-
   function lensBodyHTML(k) {
     var l = L(), h = '', ln = cur.lenses[k];
     if (cur.mode === 'q') {
@@ -458,51 +485,69 @@
         h += '<label class="opt" data-v="' + v + '"><input type="radio" name="r-' + k + '" value="' + v + '"><span class="n">' + v + '</span><span>' + l.c[k][v - 1] + '</span></label>';
       });
       h += '<label class="opt star" data-v="r"><input type="radio" name="r-' + k + '" value="r"><span class="n">1*</span><span>' + l.star + '</span></label></fieldset>';
-      h += '<div class="note"><label for="n-' + k + '">' + l.noteLabel + '</label><input type="text" id="n-' + k + '" data-lf="note" maxlength="200" autocomplete="off" value="' + esc(ln.note) + '"></div>';
+      h += '<div class="note"><label class="sr" for="n-' + k + '">' + l.noteLabel + '</label><input type="text" id="n-' + k + '" data-lf="note" maxlength="200" autocomplete="off" placeholder="' + esc(l.noteLabel) + '" value="' + esc(ln.note) + '"></div>';
     } else {
-      h += '<p class="flabel">' + l.critRef + '</p><ul class="crit-ref">';
+      h += '<ul class="crit-ref" aria-label="' + esc(l.critRef) + '">';
       [1, 2, 3].forEach(function (v) { h += '<li data-v="' + v + '"><span class="n">' + v + '</span><span>' + l.c[k][v - 1] + '</span></li>'; });
       h += '</ul><div class="computed" data-computed></div><div data-els>';
       var els = elemsOf(k);
-      if (!els.length) h += '<p class="hint" data-noels>' + l.noElems + ' ' + esc(l.ex[k]) + '</p>';
+      if (!els.length) h += '<p class="hintline" data-noels>' + l.noElems + ' ' + esc(l.ex[k]) + '</p>';
       els.forEach(function (e) { h += elHTML(e); });
       h += '</div><button type="button" class="btn" data-act="add">' + l.addEl + '</button>';
-      h += '<div class="reviewed" data-rev' + (els.length ? ' hidden' : '') + '><label class="cb" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" data-lf="reviewed"' + (ln.reviewed ? ' checked' : '') + ' style="accent-color:var(--accent);width:17px;height:17px">' + l.reviewed + '</label>' +
-        '<div class="note" data-why' + (ln.reviewed ? '' : ' hidden') + '><label for="y-' + k + '">' + l.reviewedWhy + '</label><input type="text" id="y-' + k + '" data-lf="reason" maxlength="200" value="' + esc(ln.reason) + '"></div></div>';
+      h += '<div class="reviewed" data-rev' + (els.length ? ' hidden' : '') + '><label><input class="cbx" type="checkbox" data-lf="reviewed"' + (ln.reviewed ? ' checked' : '') + '>' + l.reviewed + '</label>' +
+        '<div class="note" data-why' + (ln.reviewed ? '' : ' hidden') + '><label class="sr" for="y-' + k + '">' + l.reviewedWhy + '</label><input type="text" id="y-' + k + '" data-lf="reason" maxlength="200" placeholder="' + esc(l.reviewedWhy) + '" value="' + esc(ln.reason) + '"></div></div>';
     }
     return h;
   }
-  function buildLenses() {
-    var l = L(), h = '';
-    K.forEach(function (k, i) {
+  function buildTabs() {
+    var l = L();
+    $('tabs').innerHTML = K.map(function (k) {
       var g = GROUP[k];
-      h += '<section class="lens" id="lens-' + k + '" data-k="' + k + '"><div class="lens-head"><div class="lens-name">' + (i + 1) + ' · ' + nm(k) + (l.gl[k] ? ' <span class="gl">(' + l.gl[k] + ')</span>' : '') + '</div><span class="chip ' + g + '">' + l[g] + '</span></div>' +
-        '<div class="axis-note">' + l.axis[k] + '</div><p class="q" id="q-' + k + '">' + l.q[k] + '</p>' +
-        '<div data-body>' + lensBodyHTML(k) + '</div>' +
-        '<div class="look" data-look hidden>' + l.look + '</div><div class="scbadge" data-sc hidden>' + l.sc + '</div></section>';
-    });
-    $('lenses').innerHTML = h;
+      return '<button type="button" class="tab" role="tab" id="tab-' + k + '" data-k="' + k + '" aria-controls="lensPanel" aria-selected="' + (k === active) + '" tabindex="' + (k === active ? 0 : -1) + '">' +
+        '<span class="tg ' + g + '">' + l[g + 'S'] + '</span><span class="tn">' + nm(k) + '</span><span class="tv" data-tv></span></button>';
+    }).join('');
   }
-  function rebuildLens(k) { var sec = $('lens-' + k); sec.querySelector('[data-body]').innerHTML = lensBodyHTML(k); }
+  function buildPanel() {
+    var l = L(), k = active, i = K.indexOf(k);
+    $('lensPanel').setAttribute('aria-labelledby', 'tab-' + k);
+    $('lensPanel').innerHTML = '<section class="lens" data-k="' + k + '">' +
+      '<div class="lens-top"><span class="lens-name"><span class="ln">' + nm(k) + '</span>' + (l.gl[k] ? ' · ' + l.gl[k] : '') + '</span>' +
+      '<span class="small muted">' + fill(l.lensOf, { i: i + 1 }) + ' <button type="button" class="qm tip-l" aria-label="' + esc(l.axis[k]) + '" data-tip="' + esc(cap(l.axis[k]) + ' · ' + l[GROUP[k]]) + '">?</button></span></div>' +
+      '<p class="q" id="q-' + k + '">' + l.q[k] + '</p><div data-body>' + lensBodyHTML(k) + '</div>' +
+      '<div class="look" data-look hidden>' + l.look + '</div><div class="scbadge" data-sc hidden>' + l.sc + '</div>' +
+      '<div class="lens-nav"><button type="button" class="btn ghost xs" data-nav="-1"' + (i === 0 ? ' disabled' : '') + '>' + l.prev + '</button>' +
+      '<button type="button" class="btn ghost xs" data-nav="1"' + (i === 3 ? ' disabled' : '') + '>' + l.next + '</button></div></section>';
+  }
+  function setActive(k, focusTab) {
+    active = k;
+    K.forEach(function (x) { var t = $('tab-' + x); if (t) { t.setAttribute('aria-selected', x === k); t.tabIndex = x === k ? 0 : -1; } });
+    buildPanel(); render();
+    if (focusTab) $('tab-' + k).focus();
+  }
+  function rebuildLens(k) { if (k === active) { var b = $('lensPanel').querySelector('[data-body]'); if (b) b.innerHTML = lensBodyHTML(k); } }
   function syncLensUI(an) {
     var l = L();
     K.forEach(function (k) {
-      var sec = $('lens-' + k); if (!sec) return;
+      var tv = document.querySelector('#tab-' + k + ' [data-tv]'); if (!tv) return;
       var V = an.V[k];
-      if (cur.mode === 'q') {
-        sec.querySelectorAll('input[type=radio]').forEach(function (r) { r.checked = String(cur.lenses[k].q) === r.value; });
-        sec.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('sel', String(cur.lenses[k].q) === o.dataset.v); });
-      } else {
-        sec.querySelectorAll('.crit-ref li').forEach(function (li) { li.classList.toggle('on', String(num(V)) === li.dataset.v); });
-        var c = sec.querySelector('[data-computed]');
-        if (c) { c.textContent = V === null ? l.computedNone : fill(l.computed, { v: V === 'r' ? '1*' : V }); c.classList.toggle('none', V === null); }
-        var has = elemsOf(k).length > 0;
-        var rev = sec.querySelector('[data-rev]'); if (rev) rev.hidden = has;
-        var ne = sec.querySelector('[data-noels]'); if (ne) ne.hidden = has;
-      }
-      sec.querySelector('[data-look]').hidden = !(an.st === 'incomplete' && V === null);
-      sec.querySelector('[data-sc]').hidden = !cur.sc[k];
+      tv.textContent = V === null ? (an.st === 'incomplete' ? '?' : '–') : V === 'r' ? '1*' : String(V) + (cur.sc[k] ? '~' : '');
+      tv.className = 'tv' + (V !== null ? ' set' : an.st === 'incomplete' ? ' miss' : '');
     });
+    var sec = $('lensPanel').querySelector('.lens'); if (!sec) return;
+    var k = active, V = an.V[k];
+    if (cur.mode === 'q') {
+      sec.querySelectorAll('input[type=radio]').forEach(function (r) { r.checked = String(cur.lenses[k].q) === r.value; });
+      sec.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('sel', String(cur.lenses[k].q) === o.dataset.v); });
+    } else {
+      sec.querySelectorAll('.crit-ref li').forEach(function (li) { li.classList.toggle('on', String(num(V)) === li.dataset.v); });
+      var c = sec.querySelector('[data-computed]');
+      if (c) { c.textContent = V === null ? l.computedNone : fill(l.computed, { v: V === 'r' ? '1*' : V }); c.classList.toggle('none', V === null); }
+      var has = elemsOf(k).length > 0;
+      var rev = sec.querySelector('[data-rev]'); if (rev) rev.hidden = has;
+      var ne = sec.querySelector('[data-noels]'); if (ne) ne.hidden = has;
+    }
+    sec.querySelector('[data-look]').hidden = !(an.st === 'incomplete' && V === null);
+    sec.querySelector('[data-sc]').hidden = !cur.sc[k];
   }
 
   /* ===== Render del resultado ===== */
@@ -521,32 +566,40 @@
     $('bbBand').textContent = an.st === 'empty' ? '' : an.st === 'toconfirm' ? l.toConfirm : an.st === 'incomplete' ? (an.minBand ? l.bands[an.minBand] + ' · ' + l.provisional : '—') : l.bands[an.minBand];
     $('fbCodeShow').textContent = hs ? fill(l.fbCode, { c: '#' + hs }) : l.fbNoCode;
     if (!bannerLock && !booting) { try { history.replaceState(null, '', location.pathname + location.search + (hs ? '#' + hs : '')); } catch (e) {} }
-    if ($('modal').classList.contains('open')) renderFicha();
+    if ($('fichaModal').classList.contains('open')) renderFicha();
   }
   function staticTexts() {
     var l = L();
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = l[e.dataset.i18n]; });
     document.querySelectorAll('[data-i18n-html]').forEach(function (e) { e.innerHTML = l[e.dataset.i18nHtml]; });
-    $('langBtn').textContent = lang === 'es' ? 'EN' : 'ES';
+    $('langEs').setAttribute('aria-pressed', lang === 'es'); $('langEn').setAttribute('aria-pressed', lang === 'en');
     $('legalLink').href = lang === 'es' ? '/legal/' : '/en/legal/';
     $('storeNote').textContent = storeOK ? l.storeNote : l.noStore;
-    ['fogBefore', 'fogAfter'].forEach(function (id) {
-      var s = $(id), v = cur[id];
-      var o = '<option value="">—</option>';
-      for (var i = 1; i <= 7; i++) o += '<option value="' + i + '"' + (v === i ? ' selected' : '') + '>' + i + '</option>';
-      s.innerHTML = o;
-    });
+    $('title').placeholder = l.titlePh;
+    $('titleTip').setAttribute('data-tip', l.titleTip); $('titleTip').setAttribute('aria-label', l.titleTip);
+    $('howBtn2').setAttribute('data-tip', l.howTitle); $('howBtn2').setAttribute('aria-label', l.howTitle);
+    $('legendTxt').innerHTML = l.legend;
+    [['thL', l.themeL], ['thD', l.themeD], ['thS', l.themeS]].forEach(function (p) { $(p[0]).setAttribute('aria-label', p[1]); $(p[0]).title = p[1]; });
+    $('themeGroup').setAttribute('aria-label', l.theme);
   }
   function syncSetup() {
     $('title').value = cur.title;
     $('modeQ').setAttribute('aria-pressed', cur.mode === 'q' ? 'true' : 'false');
     $('modeD').setAttribute('aria-pressed', cur.mode === 'd' ? 'true' : 'false');
-    $('modeHelp').textContent = cur.mode === 'q' ? L().helpQ : L().helpD;
-    $('fogBefore').value = cur.fogBefore == null ? '' : String(cur.fogBefore);
-    $('fogAfter').value = cur.fogAfter == null ? '' : String(cur.fogAfter);
   }
-  function fullRender() { staticTexts(); syncSetup(); buildLenses(); render(); refreshMaps(); }
+  function fullRender() { staticTexts(); syncSetup(); buildTabs(); buildPanel(); render(); refreshMaps(); }
+
+  /* ===== Tema: claro, oscuro o como el sistema ===== */
+  var themePref = (function () { try { var t = localStorage.getItem('gzm-theme'); if (t === 'light' || t === 'dark' || t === 'system') return t; } catch (e) {} return 'system'; })();
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  function applyTheme() {
+    var t = themePref === 'system' ? (mq && mq.matches ? 'light' : 'dark') : themePref;
+    document.documentElement.dataset.theme = t;
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === 'light' ? '#F3F2EE' : '#101214';
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === themePref); });
+  }
+  if (mq) { try { mq.addEventListener('change', function () { if (themePref === 'system') applyTheme(); }); } catch (e) {} }
 
   /* ===== Ficha ===== */
   function renderFicha() {
@@ -562,21 +615,20 @@
         var els = cur.elements.filter(function (e) { return e.text.trim() && elStatus(e) === st; });
         if (!els.length) return '';
         return '<h4>' + title + ' (' + els.length + ')</h4><table><tbody>' + els.map(function (e) {
-          var extra = (st === 'dec' ? (L()['dec' + cap(e.decision)] || '') + (e.decision === 'accept' && e.owner.trim() ? ' · ' + l.fichaAccepted + ' ' + esc(e.owner) : '') : '');
+          var extra = (st === 'dec' ? (l['dec' + cap(e.decision)] || '') + (e.decision === 'accept' && e.owner.trim() ? ' · ' + l.fichaAccepted + ' ' + esc(e.owner) : '') : '');
           return '<tr><td>' + (dot ? '<span class="crit-dot">●</span> ' : '') + elLine(e) + (extra ? '<br><span class="tag">' + extra + '</span>' : '') + '</td></tr>';
         }).join('') + '</tbody></table>';
       };
       var counts = K.map(function (k) { return nm(k) + ' ' + filled(k).length + (an.V[k] === 'r' ? ' (1*: ' + esc(cur.lenses[k].reason) + ')' : ''); });
       body = '<p class="tag">' + fill(l.fichaCount, { list: counts.join(' · ') }) + '</p>' + grp(l.grpCrit, 'crit', true) + grp(l.grpPend, 'pend', false) + grp(l.grpDec, 'dec', false);
     }
-    var fog = (cur.fogBefore || cur.fogAfter) ? '<p class="tag">' + fill(l.fichaFog, { a: cur.fogBefore || '—', b: cur.fogAfter || '—' }) + '</p>' : '';
     $('ficha').innerHTML =
       '<div class="f-head"><span class="t" id="fTitle">' + l.fichaT + '</span><span>' + l.fichaScale + ' · ' + date + '</span></div>' +
-      '<div><b>' + l.fichaDec + ':</b> ' + esc(cur.title.trim() || l.untitled) + ' · <span class="tag">' + l.fichaMode + ': ' + (cur.mode === 'q' ? l.fichaModeQ : l.fichaModeD) + '</span></div>' +
+      '<div>' + l.fichaDec + ': ' + esc(cur.title.trim() || l.untitled) + ' · <span class="tag">' + l.fichaMode + ': ' + (cur.mode === 'q' ? l.fichaModeQ : l.fichaModeD) + '</span></div>' +
       (flag ? '<div class="f-flag">' + flag + '</div>' : '') +
-      '<div class="code">' + codeStr(an) + '</div><div class="hash">' + (hs ? '#' + hs : '') + '</div>' +
-      '<div class="bands">' + bandsHTML(an) + '</div><div class="verdict">' + verdictHTML(an) + '</div>' + fog +
-      '<div class="f-grid"><div>' + mapSVG(an) + '</div><div class="readings" style="border:0;padding:0">' + readingsHTML(an) + '</div></div>' +
+      '<div class="result-line" style="margin-top:6px"><span class="code">' + codeStr(an) + '</span><span class="hash">' + (hs ? '#' + hs : '') + '</span></div>' +
+      '<div class="bands">' + bandsHTML(an) + '</div><div class="verdict">' + verdictHTML(an) + '</div>' +
+      '<div class="f-grid"><div>' + mapSVG(an) + '<div class="legend">' + l.legend + '</div></div><div class="readings">' + readingsHTML(an) + '</div></div>' +
       body +
       '<div class="f-foot"><p>' + l.fichaLegend + '</p><p>' + l.foot1 + '</p><p>' + l.fichaFoot + ' · grayzonesmapper.com · © José Luis Sanz Bretón</p></div>';
   }
@@ -585,7 +637,7 @@
   /* ===== Guardado local ===== */
   var saveT = null;
   function hasContent(m) {
-    return !!(m.title.trim() || m.elements.length || m.fogBefore || m.fogAfter ||
+    return !!(m.title.trim() || m.elements.length ||
       K.some(function (k) { var x = m.lenses[k]; return x.q !== null || x.note.trim() || x.reviewed; }));
   }
   function touch() {
@@ -603,26 +655,34 @@
     return GZDB.put('maps', snap).then(function () { return GZDB.put('meta', { key: 'current', id: cur.id }); })
       .then(refreshMaps, function () {});
   }
-  function refreshMaps() {
+  function analyzeMap(m) { var saved = cur; cur = normMap(m); var an = analyze(), code = codeStr(an); cur = saved; return { an: an, code: code }; }
+  function bandName(an) {
     var l = L();
-    if (!storeOK) { $('mapList').innerHTML = ''; $('histList').innerHTML = ''; return; }
+    if (an.st === 'empty') return '—';
+    if (an.st === 'toconfirm') return l.toConfirm;
+    if (an.st === 'incomplete') return an.minBand ? l.bands[an.minBand] + ' · ' + l.provisional : (lang === 'es' ? 'Incompleto' : 'Incomplete');
+    return l.bands[an.minBand];
+  }
+  function refreshMaps() {
+    var l = L(), loc = lang === 'es' ? 'es-ES' : 'en-GB';
+    if (!storeOK) { $('mapList').innerHTML = ''; $('histList').innerHTML = ''; $('mapsCount').textContent = ''; return; }
     GZDB.all('maps').then(function (maps) {
       maps.sort(function (a, b) { return b.updated - a.updated; });
-      if (!maps.length) { $('mapList').innerHTML = '<li class="hint">' + l.noMaps + '</li>'; return; }
+      $('mapsCount').textContent = maps.length ? String(maps.length) : '';
+      if (!maps.length) { $('mapList').innerHTML = '<p class="empty-note">' + l.mapsEmptyTitle + ' ' + l.noMaps + '</p>'; return; }
       $('mapList').innerHTML = maps.map(function (m) {
-        var saved = cur; cur = normMap(m); var code = codeStr(analyze()); cur = saved;
-        var isCur = m.id === cur.id;
-        return '<li' + (isCur ? ' class="cur"' : '') + '><span class="mt">' + esc(m.title.trim() || l.untitled) + (isCur ? ' <span class="tag">· ' + l.curMark + '</span>' : '') + '</span>' +
-          '<span class="mc">' + esc(code) + ' · ' + new Date(m.updated).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB') + '</span>' +
-          '<span class="row">' + (isCur ? '' : '<button type="button" class="btn small" data-open="' + esc(m.id) + '">' + l.open + '</button>') +
-          '<button type="button" class="btn small danger" data-del="' + esc(m.id) + '">' + l.delMap + '</button></span></li>';
+        var r = analyzeMap(m), isCur = m.id === cur.id;
+        return '<div class="card' + (isCur ? ' cur' : '') + '"><span class="ct">' + esc(m.title.trim() || l.untitled) + '</span><span class="cc">' + esc(r.code) + '</span>' +
+          '<span class="cm">' + esc(bandName(r.an)) + ' · ' + (m.mode === 'd' ? l.fichaModeD : l.fichaModeQ) + ' · ' + new Date(m.updated).toLocaleDateString(loc) + (isCur ? ' <span class="pill">' + l.openMark + '</span>' : '') + '</span>' +
+          '<span class="ca">' + (isCur ? '' : '<button type="button" class="btn xs" data-open="' + esc(m.id) + '">' + l.open + '</button>') +
+          '<button type="button" class="btn ghost xs danger" data-del="' + esc(m.id) + '">' + l.delMap + '</button></span></div>';
       }).join('');
     }).catch(function () {});
     GZDB.versionsOf(cur.id).then(function (vs) {
-      if (!vs.length) { $('histList').innerHTML = '<li class="hint">' + l.noHist + '</li>'; return; }
+      if (!vs.length) { $('histList').innerHTML = '<p class="empty-note">' + l.noHist + '</p>'; return; }
       $('histList').innerHTML = vs.map(function (v) {
-        return '<li><span class="mt">' + new Date(v.at).toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB') + '</span><span class="mc">' + esc(v.code || '') + '</span>' +
-          '<button type="button" class="btn small" data-restore="' + esc(v.id) + '">' + l.restore + '</button></li>';
+        return '<div class="card"><span class="ct small">' + new Date(v.at).toLocaleString(loc) + '</span><span class="cc">' + esc(v.code || '') + '</span>' +
+          '<span class="cm"></span><span class="ca"><button type="button" class="btn xs" data-restore="' + esc(v.id) + '">' + l.restore + '</button></span></div>';
       }).join('');
     }).catch(function () {});
   }
@@ -633,7 +693,6 @@
       return GZDB.put('versions', { id: uid(), mapId: cur.id, at: Date.now(), code: codeStr(analyze()), data: JSON.parse(JSON.stringify(cur)) });
     }).then(function () { refreshMaps(); if (!silent) toast(L().versionSaved); }).catch(function () {});
   }
-
   // Normaliza cualquier mapa (guardado o importado): solo campos conocidos, tipos y longitudes acotados.
   function str(x, max) { return typeof x === 'string' ? x.slice(0, max || MAX_TXT) : ''; }
   function normMap(m) {
@@ -653,8 +712,6 @@
           action: str(e.action), cascade: e.cascade === true, cascadeWhat: str(e.cascadeWhat) };
       });
     }
-    var fog = function (x) { return [1, 2, 3, 4, 5, 6, 7].indexOf(x) >= 0 ? x : null; };
-    b.fogBefore = fog(m.fogBefore); b.fogAfter = fog(m.fogAfter);
     b.sc = {}; if (m.sc && typeof m.sc === 'object') K.forEach(function (k) { if (m.sc[k] === true) b.sc[k] = true; });
     b.linkConfirmed = m.linkConfirmed === true;
     b.created = typeof m.created === 'number' ? m.created : Date.now();
@@ -664,13 +721,17 @@
   function openMap(m, why) {
     clearTimeout(saveT);
     cur = normMap(m); transient = why || null;
+    var firstMissing = K.filter(function (k) { return val(k) === null; })[0];
+    active = firstMissing || 'OR';
     fullRender();
   }
   function newMap() {
     saveNow();
     clearBanners();
     openMap(blankMap());
+    closeDrawer();
     window.scrollTo(0, 0);
+    $('title').focus();
   }
 
   /* ===== Enlaces ===== */
@@ -678,7 +739,7 @@
   function banner(msg, alert, buttons) {
     var b = $('banners');
     b.innerHTML = '<div class="banner"' + (alert ? ' role="alert"' : '') + '><p>' + msg + '</p>' + (buttons.length ? '<div class="row">' + buttons.map(function (x, i) {
-      return '<button class="btn' + (i === 0 ? ' primary' : '') + '" type="button" data-b="' + i + '">' + x[0] + '</button>';
+      return '<button class="btn xs' + (i === 0 ? ' primary' : '') + '" type="button" data-b="' + i + '">' + x[0] + '</button>';
     }).join('') + '</div>' : '') + '</div>';
     b.querySelectorAll('button[data-b]').forEach(function (btn) { btn.addEventListener('click', function () { buttons[+btn.dataset.b][1](); }); });
     bannerLock = buttons.length > 0;
@@ -710,8 +771,15 @@
   }
   function loadExample() { clearBanners(); var p = parseHash('#v2-q-3122'); openMap(p.map, 'link'); }
 
+  /* ===== Diálogos y panel ===== */
+  var lastFocus = null;
+  function openModal(id) { lastFocus = document.activeElement; $(id).classList.add('open'); var f = $(id).querySelector('button,input,textarea'); if (f) f.focus(); }
+  function closeModal(el) { el.classList.remove('open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function openDrawer() { lastFocus = document.activeElement; refreshMaps(); $('drawer').classList.add('open'); $('scrim').classList.add('open'); $('mapsBtn').setAttribute('aria-pressed', 'true'); $('drawerClose').focus(); }
+  function closeDrawer() { if (!$('drawer').classList.contains('open')) return; $('drawer').classList.remove('open'); $('scrim').classList.remove('open'); $('mapsBtn').setAttribute('aria-pressed', 'false'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+
   /* ===== Eventos ===== */
-  var lensesEl = $('lenses');
+  var panel = $('lensPanel');
   function findEl(target) {
     var box = target.closest('.el'); if (!box) return null;
     var id = box.dataset.eid;
@@ -720,16 +788,24 @@
   function updateElUI(box, e) {
     var st = elStatus(e); box.dataset.st = st;
     var s = box.querySelector('[data-stl]'); s.className = 'st ' + st; s.textContent = stLabel(st);
-    box.querySelector('[data-miss]').textContent = elMissing(e).length ? fill(L().missing, { list: words(elMissing(e)) }) : '';
+    box.querySelector('[data-miss]').textContent = missText(e);
   }
+  var advT = null;
   function onField(ev) {
     var t = ev.target, sec = t.closest('.lens'); if (!sec) return;
     var k = sec.dataset.k;
     if (t.type === 'radio' && t.name === 'r-' + k) {
+      var had = cur.lenses[k].q !== null;
       cur.lenses[k].q = t.value === 'r' ? 'r' : Number(t.value);
       if (cur.sc[k]) delete cur.sc[k];
       cur.linkConfirmed = false;
-      touch(); render(); return;
+      touch(); render();
+      // Al puntuar una lente nueva, pasa sola a la siguiente sin cifra.
+      if (!had) {
+        var next = K.slice(K.indexOf(k) + 1).concat(K.slice(0, K.indexOf(k))).filter(function (x) { return cur.lenses[x].q === null; })[0];
+        if (next) { clearTimeout(advT); advT = setTimeout(function () { setActive(next); }, 280); }
+      }
+      return;
     }
     if (t.dataset.lf) {
       var f = t.dataset.lf;
@@ -746,11 +822,13 @@
       touch(); render();
     }
   }
-  lensesEl.addEventListener('change', onField);
-  lensesEl.addEventListener('input', function (ev) { if (ev.target.type === 'text') onField(ev); });
-  lensesEl.addEventListener('click', function (ev) {
+  panel.addEventListener('change', onField);
+  panel.addEventListener('input', function (ev) { if (ev.target.type === 'text') onField(ev); });
+  panel.addEventListener('click', function (ev) {
+    var nv = ev.target.closest('button[data-nav]');
+    if (nv) { var i = K.indexOf(active) + Number(nv.dataset.nav); if (i >= 0 && i < 4) setActive(K[i]); return; }
     var b = ev.target.closest('button[data-act]'); if (!b) return;
-    var k = b.closest('.lens').dataset.k;
+    var k = active;
     if (b.dataset.act === 'add') {
       if (cur.elements.length >= MAX_ELEMS) return;
       var e = { id: uid(), lens: k, text: '', critical: false, decision: '', owner: '', ifFails: '', action: '', cascade: false, cascadeWhat: '' };
@@ -762,45 +840,57 @@
       var r = findEl(b); if (!r) return;
       cur.elements = cur.elements.filter(function (x) { return x.id !== r.box.dataset.eid; });
       rebuildLens(k); touch(); render();
-      var add = $('lens-' + k).querySelector('button[data-act="add"]'); if (add) add.focus();
+      var add = panel.querySelector('button[data-act="add"]'); if (add) add.focus();
     }
+  });
+  $('tabs').addEventListener('click', function (ev) { var t = ev.target.closest('.tab'); if (t) setActive(t.dataset.k); });
+  $('tabs').addEventListener('keydown', function (ev) {
+    var i = K.indexOf(active);
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); setActive(K[(i + 1) % 4], true); }
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); setActive(K[(i + 3) % 4], true); }
   });
   function setMode(m) {
     if (cur.mode === m) return;
     cur.mode = m; cur.linkConfirmed = false; cur.sc = {};
-    syncSetup(); buildLenses(); touch(); render();
+    syncSetup(); buildPanel(); touch(); render();
   }
   $('modeQ').addEventListener('click', function () { setMode('q'); });
   $('modeD').addEventListener('click', function () { setMode('d'); });
+  $('mapsBtn').addEventListener('click', function () { if ($('drawer').classList.contains('open')) closeDrawer(); else openDrawer(); });
+  $('drawerClose').addEventListener('click', closeDrawer);
+  $('scrim').addEventListener('click', closeDrawer);
   $('title').addEventListener('input', function (e) { cur.title = e.target.value.slice(0, 140); touch(); });
-  ['fogBefore', 'fogAfter'].forEach(function (id) {
-    $(id).addEventListener('change', function (e) { cur[id] = e.target.value ? Number(e.target.value) : null; touch(); if ($('modal').classList.contains('open')) renderFicha(); });
-  });
-  $('langBtn').addEventListener('click', function () {
-    lang = lang === 'es' ? 'en' : 'es';
-    try { localStorage.setItem('gzm-lang', lang); } catch (e) {}
-    var keepBanner = $('banners').innerHTML !== '';
+  function setLang(x) {
+    if (lang === x) return;
+    lang = x; try { localStorage.setItem('gzm-lang', lang); } catch (e) {}
+    var keep = transient;
     fullRender();
-    if (keepBanner && transient) banner(transient === 'linkD' ? L().fromLinkD : L().fromLink, false, []);
-  });
-  $('themeBtn').addEventListener('click', function () {
-    var r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (keep) banner(keep === 'linkD' ? L().fromLinkD : L().fromLink, false, []);
+  }
+  $('langEs').addEventListener('click', function () { setLang('es'); });
+  $('langEn').addEventListener('click', function () { setLang('en'); });
+  document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+    b.addEventListener('click', function () { themePref = b.dataset.themeSet; try { localStorage.setItem('gzm-theme', themePref); } catch (e) {} applyTheme(); });
   });
   $('newMapBtn').addEventListener('click', newMap);
   $('newMapBtn2').addEventListener('click', newMap);
   $('versionBtn').addEventListener('click', function () { saveVersion(false); });
-  $('bbGo').addEventListener('click', function () { $('result').scrollIntoView({ behavior: 'smooth' }); });
-  $('mapsBox').addEventListener('toggle', function () { if ($('mapsBox').open) refreshMaps(); });
+  $('bbGo').addEventListener('click', function () { $('stage').scrollIntoView({ behavior: 'smooth' }); });
+  $('howBtn').addEventListener('click', function () { openModal('helpModal'); });
+  $('howBtn2').addEventListener('click', function () { openModal('helpModal'); });
+  $('fbOpen').addEventListener('click', function () { openModal('fbModal'); });
+  document.querySelectorAll('.modal [data-close]').forEach(function (b) { b.addEventListener('click', function () { closeModal(b.closest('.modal')); }); });
+  document.querySelectorAll('.modal').forEach(function (m) { m.addEventListener('click', function (ev) { if (ev.target === m) closeModal(m); }); });
   $('mapList').addEventListener('click', function (ev) {
     var o = ev.target.closest('[data-open]'), d = ev.target.closest('[data-del]');
     if (o) {
       saveNow().then(function () { return GZDB.get('maps', o.dataset.open); }).then(function (m) {
-        if (m) { clearBanners(); openMap(m); GZDB.put('meta', { key: 'current', id: m.id }).catch(function () {}); }
+        if (m) { clearBanners(); openMap(m); closeDrawer(); GZDB.put('meta', { key: 'current', id: m.id }).catch(function () {}); }
       });
     } else if (d) {
       if (!window.confirm(L().delConfirm)) return;
       var id = d.dataset.del;
-      GZDB.deleteMap(id).then(function () { if (id === cur.id) { openMap(blankMap()); } else refreshMaps(); });
+      GZDB.deleteMap(id).then(function () { if (id === cur.id) openMap(blankMap()); else refreshMaps(); });
     }
   });
   $('histList').addEventListener('click', function (ev) {
@@ -808,8 +898,8 @@
     if (!window.confirm(L().restoreConfirm)) return;
     GZDB.versionsOf(cur.id).then(function (vs) {
       var v = vs.filter(function (x) { return x.id === b.dataset.restore; })[0]; if (!v) return;
-      var id = cur.id; var m = normMap(v.data); m.id = id; m.updated = Date.now();
-      openMap(m); touch();
+      var m = normMap(v.data); m.id = cur.id; m.updated = Date.now();
+      openMap(m); touch(); closeDrawer();
     });
   });
   $('wipeBtn').addEventListener('click', function () {
@@ -854,10 +944,13 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast(L().copied); }, function () { toast(L().copyFail); });
     else toast(L().copyFail);
   });
-  var modal = $('modal');
-  $('fichaBtn').addEventListener('click', function () { renderFicha(); modal.classList.add('open'); $('printBtn').focus(); });
-  $('closeBtn').addEventListener('click', function () { modal.classList.remove('open'); $('fichaBtn').focus(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) { modal.classList.remove('open'); $('fichaBtn').focus(); } });
+  $('fichaBtn').addEventListener('click', function () { renderFicha(); openModal('fichaModal'); });
+  $('closeBtn').addEventListener('click', function () { closeModal($('fichaModal')); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelector('.modal.open');
+    if (open) closeModal(open); else closeDrawer();
+  });
   $('printBtn').addEventListener('click', function () { renderFicha(); saveVersion(true); window.print(); });
   window.addEventListener('beforeprint', renderFicha);
   window.addEventListener('hashchange', function () {
@@ -865,12 +958,10 @@
     if (h && ('#' + hashStr()) !== h) { saveNow(); clearBanners(); readLocation(); }
   });
   window.addEventListener('pagehide', function () { saveNow(); });
-
   $('fbForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, st = $('fbStatus');
     $('fbCode').value = hashStr(); $('fbMode').value = cur.mode; $('fbLang').value = lang;
-    $('fbFogB').value = cur.fogBefore || ''; $('fbFogA').value = cur.fogAfter || '';
     var body = new URLSearchParams(new FormData(f)).toString();
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
       .then(function (r) { if (!r.ok) throw new Error(r.status); st.textContent = L().fbOk; f.reset(); })
@@ -878,17 +969,17 @@
   });
 
   /* ===== Inicio ===== */
-  try { if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  applyTheme();
   fullRender();
   GZDB.available().then(function (ok) {
     storeOK = ok;
-    staticTexts(); syncSetup();
+    staticTexts();
     var loadSaved = ok ? GZDB.get('meta', 'current').then(function (m) { return m ? GZDB.get('maps', m.id) : null; }) : Promise.resolve(null);
     return loadSaved.then(function (map) {
       booting = false;
       // Al recargar, la URL trae el código del mapa abierto: si coincide, se abre el guardado (con su diario).
       if (map) {
-        var saved = cur; cur = normMap(map); var same = location.hash === '#' + hashStr(); cur = saved;
+        var same = location.hash === '#' + (function () { var saved = cur; cur = normMap(map); var h = hashStr(); cur = saved; return h; })();
         if (!location.hash || location.hash === '#' || same) { openMap(map); return; }
       }
       if (readLocation()) { refreshMaps(); return; }
