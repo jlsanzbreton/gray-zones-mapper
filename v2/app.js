@@ -665,7 +665,7 @@
     cur.updated = Date.now();
     if (transient) { transient = null; clearBanners(); }
     clearTimeout(saveT);
-    saveT = setTimeout(saveNow, 500);
+    saveT = setTimeout(saveNow, 300);
   }
   var persistAsked = false;
   function saveNow() {
@@ -1014,7 +1014,14 @@
     var h = location.hash;
     if (h && ('#' + hashStr()) !== h) { saveNow(); clearBanners(); readLocation(); }
   });
+  // Guarda en cuanto la página se oculta o se cierra (Safari puede cortar el guardado diferido).
   window.addEventListener('pagehide', function () { saveNow(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveNow(); });
+  // Al volver con «atrás», si la página viene de la caché del navegador, recarga el mapa guardado.
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted || !storeOK) return;
+    GZDB.get('meta', 'current').then(function (m) { return m ? GZDB.get('maps', m.id) : null; }).then(function (map) { if (map && map.updated >= cur.updated) openMap(map); });
+  });
   $('fbForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, st = $('fbStatus');
