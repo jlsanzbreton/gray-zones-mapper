@@ -341,7 +341,7 @@
     s += '<text x="' + gx(1.5) + '" y="' + (Y0 - 46) + '" text-anchor="middle" class="m-ax">Ownership · <tspan class="m-g-struct">' + l.structS + '</tspan></text>';
     s += '<text x="' + gx(1.5) + '" y="' + (Y3 + 60) + '" text-anchor="middle" class="m-ax">Constraints · <tspan class="m-g-struct">' + l.structS + '</tspan></text>';
     s += '<text transform="translate(' + (X0 - 52) + ',' + gy(1.5) + ') rotate(-90)" text-anchor="middle" class="m-ax">Uncertainty · <tspan class="m-g-know">' + l.knowS + '</tspan></text>';
-    s += '<text transform="translate(' + (X3 + 52) + ',' + gy(1.5) + ') rotate(90)" text-anchor="middle" class="m-ax">Over-reliance · <tspan class="m-g-know">' + l.knowS + '</tspan></text>';
+    s += '<text transform="translate(' + (X3 + 61) + ',' + gy(1.5) + ') rotate(-90)" text-anchor="middle" class="m-ax">Over-reliance · <tspan class="m-g-know">' + l.knowS + '</tspan></text>';
     s += '<text x="' + gx(0.5) + '" y="' + gy(0.18) + '" text-anchor="middle" class="m-ok">ok</text>';
     s += '<text x="' + gx(2.5) + '" y="' + gy(2.74) + '" text-anchor="middle" class="m-no">No</text>';
     for (var i = 1; i < 3; i++) {
