@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gray Zones Mapper</title>
 <meta name="description" content="Las zonas grises son aquellas a las que dedicamos insuficiente materia gris. Una matriz de cuatro lentes para ver dónde cojea un proyecto o una crisis.">
-<meta name="theme-color" content="#000206">
+<meta name="theme-color" content="#101214">
 <link rel="canonical" href="https://grayzonesmapper.com/">
 <link rel="alternate" hreflang="es" href="https://grayzonesmapper.com/">
 <link rel="alternate" hreflang="en" href="https://grayzonesmapper.com/en/">
@@ -24,25 +24,27 @@
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2')}</style>
 <style>
 :root{
-  --paper:#000206; --panel:#0d0f14; --line:#23272f;
-  --ink:#FBEDD4; --text:#FBEDD4; --muted:#9a917e; --mark:#d4a054;
+  --paper:#101214; --panel:#171A1D; --line:#363B41;
+  --ink:#F0ECE3; --text:#F0ECE3; --muted:#BAB7AF; --mark:#D9AB62; --accent:#D2A04E; --on-accent:#101214;
   --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:dark;
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
-    --paper:#FBEDD4; --panel:#f0e2c8; --line:#d6c9ab;
-    --ink:#000206; --text:#000206; --muted:#635c4a; --mark:#a07030;
+    --paper:#F3F2EE; --panel:#FBFAF8; --line:#D2D0CA;
+    --ink:#121416; --text:#121416; --muted:#43464A; --mark:#87591A; --accent:#94661C; --on-accent:#FFFFFF;
     color-scheme:light;
   }
 }
 :root[data-theme="light"]{
-  --paper:#FBEDD4; --panel:#f0e2c8; --line:#d6c9ab;
-  --ink:#000206; --text:#000206; --muted:#635c4a; --mark:#a07030;
+  --paper:#F3F2EE; --panel:#FBFAF8; --line:#D2D0CA;
+    --ink:#121416; --text:#121416; --muted:#43464A; --mark:#87591A; --accent:#94661C; --on-accent:#FFFFFF;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--text);font:16px/1.6 var(--font)}
+body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+strong,b{font-weight:500}
+h1,h2,h3{font-weight:500}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -93,7 +95,7 @@ section[id]{scroll-margin-top:72px}
 .hero .by a{color:var(--ink);text-underline-offset:.2em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
-.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent,#D2A04E);border-color:var(--accent,#D2A04E);color:var(--on-accent,#101214)}
 .btn.ghost{color:var(--ink)}
 .btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 
