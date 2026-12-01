@@ -709,7 +709,7 @@
       '<div class="f-grid"><div>' + mapSVG(an) + '<div class="legend">' + l.legend + '</div></div>' +
       '<div class="res">' + resultHTML(an, hs) + '</div></div>' +
       body +
-      '<div class="f-foot"><p>' + l.fichaLegend + '</p><p>' + l.foot1 + '</p><p>' + l.fichaFoot + ' · grayzonesmapper.com · © José Luis Sanz Bretón</p></div>';
+      '<div class="f-foot"><p>' + l.fichaLegend + '</p><p>' + l.foot1 + '</p><p>' + l.fichaFoot + ' · grayzonesmapper.com · ' + l.badge + ' · © José Luis Sanz Bretón</p></div>';
   }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 
@@ -1145,7 +1145,7 @@
   $('fbForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, st = $('fbStatus');
-    $('fbCode').value = hashStr(); $('fbMode').value = cur.mode; $('fbLang').value = lang;
+    $('fbCode').value = hashStr(); $('fbMode').value = cur.mode; $('fbLang').value = lang; $('fbVer').value = T[lang].badge;
     var body = new URLSearchParams(new FormData(f)).toString();
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
       .then(function (r) { if (!r.ok) throw new Error(r.status); st.textContent = L().fbOk; f.reset(); })
