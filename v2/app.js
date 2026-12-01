@@ -19,7 +19,7 @@
       legend: '<b>1</b> decidido · <b>2</b> pendientes · <b>3</b> crítico sin decidir', fbOpen: '¿Te ha servido? Danos tu opinión',
       prev: '← Anterior', next: 'Siguiente →', lensOf: 'Lente {i} de 4', themeL: 'Tema claro', themeD: 'Tema oscuro', themeS: 'Como el sistema',
       openMark: 'abierto', mMode: 'Modo', mFile: 'Archivo', mView: 'Ver', mHelp: 'Ayuda', explain: 'Explicación del resultado',
-      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', needTitle: 'Sin título no se guarda. Escribe uno para guardar el mapa en tu dispositivo.', needTitleToast: 'Ponle un título al mapa para guardarlo.', vAuto: 'antes de los cambios', vManual: 'guardada a mano', vRestore: 'antes de restaurar', vNow: 'ahora', saveErr: 'Este navegador no ha guardado el mapa ({e}). Exporta una copia desde Archivo → Mis mapas.', savedOk: 'Guardado en este dispositivo · {t}', storeState: 'Estado del guardado', nextLens: 'Siguiente lente →', toExplain: 'Ver la explicación →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
+      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', ghostTitle: 'Versión anterior de este mapa · {d} · {c}', ghostKey: 'versión anterior', needTitle: 'Sin título no se guarda. Escribe uno para guardar el mapa en tu dispositivo.', needTitleToast: 'Ponle un título al mapa para guardarlo.', vAuto: 'antes de los cambios', vManual: 'guardada a mano', vRestore: 'antes de restaurar', vNow: 'ahora', saveErr: 'Este navegador no ha guardado el mapa ({e}). Exporta una copia desde Archivo → Mis mapas.', savedOk: 'Guardado en este dispositivo · {t}', storeState: 'Estado del guardado', nextLens: 'Siguiente lente →', toExplain: 'Ver la explicación →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
       sPri: 'Prioridad: {l} ({n})', sFirst: 'Primero: mira {l}', sTC: 'Primero: revisa lente a lente', sNone: 'Sin prioridad', mapsEmptyTitle: 'Aquí aparecerán tus mapas.', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
       intro: 'Piensa en <strong>una decisión concreta</strong>. En cada lente, la pregunta te ayuda a <strong>encontrar</strong> cosas; la cifra dice cuánto queda <strong>sin decidir</strong>. No cuenta cuántas cosas encuentras, sino si están decididas. <strong>Crítico</strong> = si falla, tumba la decisión.',
       titleLabel: 'Decisión que vas a mapear (opcional)', titleHint: 'Solo en tu dispositivo y en la ficha. Nunca va en el enlace. Usa roles, no nombres de personas.',
@@ -109,7 +109,7 @@
       legend: '<b>1</b> decided · <b>2</b> open items · <b>3</b> critical, undecided', fbOpen: 'Was it useful? Give us your feedback',
       prev: '← Previous', next: 'Next →', lensOf: 'Lens {i} of 4', themeL: 'Light theme', themeD: 'Dark theme', themeS: 'Same as system',
       openMark: 'open', mMode: 'Mode', mFile: 'File', mView: 'View', mHelp: 'Help', explain: 'Explanation of the result',
-      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', needTitle: 'Untitled maps are not saved. Write a title to save the map on your device.', needTitleToast: 'Give the map a title to save it.', vAuto: 'before the changes', vManual: 'saved by hand', vRestore: 'before restoring', vNow: 'now', saveErr: 'This browser did not save the map ({e}). Export a copy from File → My maps.', savedOk: 'Saved on this device · {t}', storeState: 'Saving status', nextLens: 'Next lens →', toExplain: 'See the explanation →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
+      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', ghostTitle: 'Previous version of this map · {d} · {c}', ghostKey: 'previous version', needTitle: 'Untitled maps are not saved. Write a title to save the map on your device.', needTitleToast: 'Give the map a title to save it.', vAuto: 'before the changes', vManual: 'saved by hand', vRestore: 'before restoring', vNow: 'now', saveErr: 'This browser did not save the map ({e}). Export a copy from File → My maps.', savedOk: 'Saved on this device · {t}', storeState: 'Saving status', nextLens: 'Next lens →', toExplain: 'See the explanation →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
       sPri: 'Priority: {l} ({n})', sFirst: 'First: look at {l}', sTC: 'First: check lens by lens', sNone: 'No priority', mapsEmptyTitle: 'Your maps will appear here.', theme: 'Light / dark', legal: 'Legal notice and privacy',
       intro: 'Think of <strong>one specific decision</strong>. In each lens, the question helps you <strong>find</strong> things; the score says how much is still <strong>undecided</strong>. It does not count how many things you find, only whether they are decided. <strong>Critical</strong> = if it fails, it brings the decision down.',
       titleLabel: 'Decision you are mapping (optional)', titleHint: 'Only on your device and on the sheet. Never in the link. Use roles, not people\'s names.',
@@ -298,7 +298,7 @@
      Capas: 1 márgenes (escala de los ejes y nombres), celdas, «ok»/«No», rejilla y marco · 2 diagonal ·
      3 flecha de mitigación · 4 recta · 5 puntos. Ejes: flecha gris que engrosa de 1 a 3, punta en chevron abierto. */
   var mapSeq = 0;
-  function mapSVG(an) {
+  function mapSVG(an, opts) {
     var id = 'gzm' + (++mapSeq), l = L();
     var X0 = 86, Y0 = 78, C = 100, X3 = X0 + 3 * C, Y3 = Y0 + 3 * C, W = X3 + 86, H = Y3 + 80;
     var gx = function (g) { return X0 + g * C; }, gy = function (g) { return Y3 - g * C; };
@@ -347,6 +347,18 @@
     // capa 3: flecha de mitigación
     s += '<line x1="' + gx(2.05) + '" y1="' + gy(2.05) + '" x2="' + gx(0.68) + '" y2="' + gy(0.68) + '" class="m-mit" marker-end="url(#' + id + 'h)"/>';
     s += '<text transform="translate(' + (gx(1.2) - 15) + ',' + (gy(1.2) - 15) + ') rotate(-45)" text-anchor="middle" class="m-mit-t">' + l.mit + '</text>';
+    // capa 3 bis: versión anterior del mapa (tenue; trazo continuo: el punteado es solo de la diagonal)
+    if (opts && opts.ghost) {
+      var gv = opts.ghost.V, gn = function (k) { return gv[k] == null ? null : num(gv[k]); };
+      var q1 = (gn('OW') !== null && gn('OR') !== null) ? [gx(gn('OW') - 0.5), gy(gn('OR') - 0.5)] : null;
+      var q2 = (gn('CO') !== null && gn('UN') !== null) ? [gx(gn('CO') - 0.5), gy(gn('UN') - 0.5)] : null;
+      if (q1 || q2) {
+        s += '<g class="m-ghost"><title>' + esc(opts.ghost.title) + '</title>';
+        if (q1 && q2 && (q1[0] !== q2[0] || q1[1] !== q2[1])) s += '<line x1="' + q1[0] + '" y1="' + q1[1] + '" x2="' + q2[0] + '" y2="' + q2[1] + '" class="m-gline"/>';
+        [[q2, '2'], [q1, '1']].forEach(function (q) { if (q[0]) s += '<circle cx="' + q[0][0] + '" cy="' + q[0][1] + '" r="12" class="m-gpt"/><text x="' + q[0][0] + '" y="' + (q[0][1] + 4) + '" text-anchor="middle" class="m-gpt-t">' + q[1] + '</text>'; });
+        s += '</g>';
+      }
+    }
     // capas 4 y 5: recta y puntos
     var p1 = (n('OW') !== null && n('OR') !== null) ? [gx(n('OW') - 0.5), gy(n('OR') - 0.5)] : null;
     var p2 = (n('CO') !== null && n('UN') !== null) ? [gx(n('CO') - 0.5), gy(n('UN') - 0.5)] : null;
@@ -565,7 +577,10 @@
   function render() {
     var an = analyze(), l = L(), hs = hashStr(an);
     syncLensUI(an);
-    $('map').innerHTML = mapSVG(an);
+    var gh = pickGhost(an);
+    $('map').innerHTML = mapSVG(an, { ghost: gh });
+    $('ghostKey').hidden = !gh;
+    if (gh) { $('ghostKey').title = gh.title; $('ghostKey').querySelector('span').textContent = L().ghostKey; }
     $('code').textContent = codeStr(an);
     $('hash').textContent = hs ? '#' + hs : '';
     $('bands').innerHTML = bandsHTML(an);
@@ -667,6 +682,25 @@
   // Versiones automáticas: al reabrir un mapa guardado y cambiar su código, se guarda antes cómo estaba (una vez por sesión).
   // Un mapa nuevo no crea versiones mientras se rellena por primera vez.
   var base = null; // { data, code, saved, snapped }
+  var verCache = []; // versiones del mapa abierto: { at, code, V }
+  function loadVerCache() {
+    if (!storeOK) { verCache = []; return Promise.resolve(); }
+    var id = cur.id;
+    return GZDB.versionsOf(id).then(function (vs) {
+      if (id !== cur.id) return;
+      verCache = vs.map(function (v) { var r = analyzeMap(v.data); return { at: v.at, code: r.code, V: r.an.V }; });
+      render();
+    }, function () {});
+  }
+  // La versión anterior que se dibuja: la más reciente con un código distinto del actual.
+  function pickGhost(an) {
+    if (!verCache.length || an.st === 'empty') return null;
+    var code = codeStr(an);
+    var v = verCache.filter(function (x) { return x.code !== code && x.code.replace(/[–|·\s]/g, ''); })[0];
+    if (!v) return null;
+    var d = new Date(v.at).toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    return { V: v.V, code: v.code, date: d, title: fill(L().ghostTitle, { d: d, c: v.code }) };
+  }
   function setBase(saved) { base = { data: JSON.parse(JSON.stringify(cur)), code: codeStr(analyze()), saved: !!saved, snapped: false }; }
   function maybeAutoVersion() {
     if (!storeOK || !base || !base.saved || base.snapped || !canSave(cur)) return;
@@ -731,6 +765,7 @@
           '<button type="button" class="btn ghost xs danger" data-del="' + esc(m.id) + '">' + l.delMap + '</button></span></div>';
       }).join('');
     }).catch(function () {});
+    loadVerCache();
     GZDB.versionsOf(cur.id).then(function (vs) {
       if (!vs.length) { $('histList').innerHTML = '<p class="empty-note">' + l.noHist + '</p>'; return; }
       var now = '<div class="card cur"><span class="ct small">' + l.vNow + '</span><span class="cc">' + esc(codeStr(analyze())) + '</span><span class="cm">' + esc(bandName(analyze())) + '</span><span class="ca"></span></div>';
@@ -781,8 +816,10 @@
     setBase(!why && canSave(cur));
     var firstMissing = K.filter(function (k) { return val(k) === null; })[0];
     active = firstMissing || 'OR';
+    verCache = [];
     fullRender();
     syncTitleHint();
+    loadVerCache();
   }
   function newMap() {
     saveNow();
