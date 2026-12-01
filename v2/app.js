@@ -19,7 +19,7 @@
       legend: '<b>1</b> decidido · <b>2</b> pendientes · <b>3</b> crítico sin decidir', fbOpen: '¿Te ha servido? Danos tu opinión',
       prev: '← Anterior', next: 'Siguiente →', lensOf: 'Lente {i} de 4', themeL: 'Tema claro', themeD: 'Tema oscuro', themeS: 'Como el sistema',
       openMark: 'abierto', mMode: 'Modo', mFile: 'Archivo', mView: 'Ver', mHelp: 'Ayuda', explain: 'Explicación del resultado',
-      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', nextL: 'Lente siguiente', of4: '{i} de 4',
+      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', nextLens: 'Siguiente lente →', toExplain: 'Ver la explicación →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
       sPri: 'Prioridad: {l} ({n})', sFirst: 'Primero: mira {l}', sTC: 'Primero: revisa lente a lente', sNone: 'Sin prioridad', mapsEmptyTitle: 'Aquí aparecerán tus mapas.', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
       intro: 'Piensa en <strong>una decisión concreta</strong>. En cada lente, la pregunta te ayuda a <strong>encontrar</strong> cosas; la cifra dice cuánto queda <strong>sin decidir</strong>. No cuenta cuántas cosas encuentras, sino si están decididas. <strong>Crítico</strong> = si falla, tumba la decisión.',
       titleLabel: 'Decisión que vas a mapear (opcional)', titleHint: 'Solo en tu dispositivo y en la ficha. Nunca va en el enlace. Usa roles, no nombres de personas.',
@@ -109,7 +109,7 @@
       legend: '<b>1</b> decided · <b>2</b> open items · <b>3</b> critical, undecided', fbOpen: 'Was it useful? Give us your feedback',
       prev: '← Previous', next: 'Next →', lensOf: 'Lens {i} of 4', themeL: 'Light theme', themeD: 'Dark theme', themeS: 'Same as system',
       openMark: 'open', mMode: 'Mode', mFile: 'File', mView: 'View', mHelp: 'Help', explain: 'Explanation of the result',
-      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', nextL: 'Next lens', of4: '{i} of 4',
+      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', nextLens: 'Next lens →', toExplain: 'See the explanation →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
       sPri: 'Priority: {l} ({n})', sFirst: 'First: look at {l}', sTC: 'First: check lens by lens', sNone: 'No priority', mapsEmptyTitle: 'Your maps will appear here.', theme: 'Light / dark', legal: 'Legal notice and privacy',
       intro: 'Think of <strong>one specific decision</strong>. In each lens, the question helps you <strong>find</strong> things; the score says how much is still <strong>undecided</strong>. It does not count how many things you find, only whether they are decided. <strong>Critical</strong> = if it fails, it brings the decision down.',
       titleLabel: 'Decision you are mapping (optional)', titleHint: 'Only on your device and on the sheet. Never in the link. Use roles, not people\'s names.',
@@ -377,7 +377,9 @@
       } else if (an.st === 'toconfirm') {
         if (i === 0) { bc = 'band tc'; inner = '<span class="lb">◎ ' + l.toConfirm + '</span>'; }
       } else if (i === an.minBand) { bc += ' active'; inner = '<span class="lb">' + ICON[i] + ' ' + l.bands[i] + ' ●</span>'; }
-      h += '<div class="' + wc + '"><div class="' + bc + '">' + inner + '</div></div>';
+      var on = (an.st === 'band' && i === an.minBand) || (an.st === 'toconfirm' && i === 0) || (an.st === 'incomplete' && an.minBand > 0 && i === an.minBand);
+      var near = an.st === 'incomplete' && an.minBand > 0 && i > an.minBand;
+      h += '<div class="' + wc + (on ? ' on' : near ? ' near' : '') + '"><div class="' + bc + '">' + inner + '</div></div>';
     }
     return h;
   }
@@ -489,7 +491,8 @@
         h += '<label class="opt" data-v="' + v + '"><input type="radio" name="r-' + k + '" value="' + v + '"><span class="n">' + v + '</span><span>' + l.c[k][v - 1] + '</span></label>';
       });
       h += '<label class="opt star" data-v="r"><input type="radio" name="r-' + k + '" value="r"><span class="n">1*</span><span>' + l.star + '</span></label></fieldset>';
-      h += '<div class="note"><label class="sr" for="n-' + k + '">' + l.noteLabel + '</label><input type="text" id="n-' + k + '" data-lf="note" maxlength="200" autocomplete="off" placeholder="' + esc(l.noteLabel) + '" value="' + esc(ln.note) + '"></div>';
+      h += '<div class="note"><label class="sr" for="n-' + k + '">' + l.noteLabel + '</label><input type="text" id="n-' + k + '" data-lf="note" maxlength="200" autocomplete="off" enterkeyhint="next" placeholder="' + esc(ln.q !== null ? l.noteNudge : l.noteLabel) + '" value="' + esc(ln.note) + '"></div>';
+      h += '<div class="next-row" data-next' + (ln.q !== null ? '' : ' hidden') + '><button type="button" class="btn" data-act="next"></button></div>';
     } else {
       h += '<ul class="crit-ref" aria-label="' + esc(l.critRef) + '">';
       [1, 2, 3].forEach(function (v) { h += '<li data-v="' + v + '"><span class="n">' + v + '</span><span>' + l.c[k][v - 1] + '</span></li>'; });
@@ -525,6 +528,7 @@
     active = k;
     K.forEach(function (x) { var t = $('tab-' + x); if (t) { t.setAttribute('aria-selected', x === k); t.tabIndex = x === k ? 0 : -1; } });
     buildPanel(); render();
+    var sec = $('lensPanel').querySelector('.lens'); if (sec) sec.classList.add('enter');
     if (focusTab) $('tab-' + k).focus();
   }
   function rebuildLens(k) { if (k === active) { var b = $('lensPanel').querySelector('[data-body]'); if (b) b.innerHTML = lensBodyHTML(k); } }
@@ -541,6 +545,8 @@
     if (cur.mode === 'q') {
       sec.querySelectorAll('input[type=radio]').forEach(function (r) { r.checked = String(cur.lenses[k].q) === r.value; });
       sec.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('sel', String(cur.lenses[k].q) === o.dataset.v); });
+      var nr = sec.querySelector('[data-next]');
+      if (nr) { nr.hidden = cur.lenses[k].q === null; nr.querySelector('button').textContent = nextLens(k) ? l.nextLens : l.toExplain; }
     } else {
       sec.querySelectorAll('.crit-ref li').forEach(function (li) { li.classList.toggle('on', String(num(V)) === li.dataset.v); });
       var c = sec.querySelector('[data-computed]');
@@ -563,6 +569,7 @@
     $('code').textContent = codeStr(an);
     $('hash').textContent = hs ? '#' + hs : '';
     $('bands').innerHTML = bandsHTML(an);
+    $('bands').classList.toggle('has-on', an.st === 'band' || an.st === 'toconfirm' || (an.st === 'incomplete' && an.minBand > 0));
     $('verdict').innerHTML = verdictHTML(an);
     $('readings').innerHTML = readingsHTML(an);
     $('explainSum').textContent = focusShort(an);
@@ -686,9 +693,9 @@
       if (!maps.length) { $('mapList').innerHTML = '<p class="empty-note">' + l.mapsEmptyTitle + ' ' + l.noMaps + '</p>'; return; }
       $('mapList').innerHTML = maps.map(function (m) {
         var r = analyzeMap(m), isCur = m.id === cur.id;
-        return '<div class="card' + (isCur ? ' cur' : '') + '"><span class="ct">' + esc(m.title.trim() || l.untitled) + '</span><span class="cc">' + esc(r.code) + '</span>' +
+        return '<div class="card' + (isCur ? ' cur' : ' pick') + '"' + (isCur ? '' : ' role="button" tabindex="0" data-open="' + esc(m.id) + '" aria-label="' + esc(l.open + ': ' + (m.title.trim() || l.untitled)) + '"') + '><span class="ct">' + esc(m.title.trim() || l.untitled) + '</span><span class="cc">' + esc(r.code) + '</span>' +
           '<span class="cm">' + esc(bandName(r.an)) + ' · ' + (m.mode === 'd' ? l.fichaModeD : l.fichaModeQ) + ' · ' + new Date(m.updated).toLocaleDateString(loc) + (isCur ? ' <span class="pill">' + l.openMark + '</span>' : '') + '</span>' +
-          '<span class="ca">' + (isCur ? '' : '<button type="button" class="btn xs" data-open="' + esc(m.id) + '">' + l.open + '</button>') +
+          '<span class="ca">' +
           '<button type="button" class="btn ghost xs danger" data-del="' + esc(m.id) + '">' + l.delMap + '</button></span></div>';
       }).join('');
     }).catch(function () {});
@@ -804,21 +811,29 @@
     var s = box.querySelector('[data-stl]'); s.className = 'st ' + st; s.textContent = stLabel(st);
     box.querySelector('[data-miss]').textContent = missText(e);
   }
-  var advT = null;
+  // Siguiente lente sin cifra (o la siguiente en orden); null si ya están todas.
+  function nextLens(k) {
+    var rest = K.slice(K.indexOf(k) + 1).concat(K.slice(0, K.indexOf(k)));
+    var empty = rest.filter(function (x) { return val(x) === null; })[0];
+    if (empty) return empty;
+    return K.indexOf(k) < 3 ? K[K.indexOf(k) + 1] : null;
+  }
+  function goNext() {
+    var n = nextLens(active);
+    if (n) setActive(n);
+    else { $('explain').open = true; $('explain').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  }
   function onField(ev) {
     var t = ev.target, sec = t.closest('.lens'); if (!sec) return;
     var k = sec.dataset.k;
     if (t.type === 'radio' && t.name === 'r-' + k) {
-      var had = cur.lenses[k].q !== null;
       cur.lenses[k].q = t.value === 'r' ? 'r' : Number(t.value);
       if (cur.sc[k]) delete cur.sc[k];
       cur.linkConfirmed = false;
       touch(); render();
-      // Al puntuar una lente nueva, pasa sola a la siguiente sin cifra.
-      if (!had) {
-        var next = K.slice(K.indexOf(k) + 1).concat(K.slice(0, K.indexOf(k))).filter(function (x) { return cur.lenses[x].q === null; })[0];
-        if (next) { clearTimeout(advT); advT = setTimeout(function () { setActive(next); }, 280); }
-      }
+      // No salta sola: invita a escribir la línea y deja a mano «Siguiente lente».
+      var note = $('n-' + k);
+      if (note) { note.placeholder = L().noteNudge; if (!note.value) setTimeout(function () { note.focus({ preventScroll: true }); }, 180); }
       return;
     }
     if (t.dataset.lf) {
@@ -837,12 +852,14 @@
     }
   }
   panel.addEventListener('change', onField);
+  panel.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target.dataset && ev.target.dataset.lf === 'note') { ev.preventDefault(); goNext(); } });
   panel.addEventListener('input', function (ev) { if (ev.target.type === 'text') onField(ev); });
   panel.addEventListener('click', function (ev) {
     var nv = ev.target.closest('button[data-nav]');
     if (nv) { var i = K.indexOf(active) + Number(nv.dataset.nav); if (i >= 0 && i < 4) setActive(K[i]); return; }
     var b = ev.target.closest('button[data-act]'); if (!b) return;
     var k = active;
+    if (b.dataset.act === 'next') { goNext(); return; }
     if (b.dataset.act === 'add') {
       if (cur.elements.length >= MAX_ELEMS) return;
       var e = { id: uid(), lens: k, text: '', critical: false, decision: '', owner: '', ifFails: '', action: '', cascade: false, cascadeWhat: '' };
@@ -919,7 +936,7 @@
   document.querySelectorAll('.modal [data-close]').forEach(function (b) { b.addEventListener('click', function () { closeModal(b.closest('.modal')); }); });
   document.querySelectorAll('.modal').forEach(function (m) { m.addEventListener('click', function (ev) { if (ev.target === m) closeModal(m); }); });
   $('mapList').addEventListener('click', function (ev) {
-    var o = ev.target.closest('[data-open]'), d = ev.target.closest('[data-del]');
+    var d = ev.target.closest('[data-del]'), o = d ? null : ev.target.closest('[data-open]');
     if (o) {
       saveNow().then(function () { return GZDB.get('maps', o.dataset.open); }).then(function (m) {
         if (m) { clearBanners(); openMap(m); closeDrawer(); GZDB.put('meta', { key: 'current', id: m.id }).catch(function () {}); }
@@ -929,6 +946,9 @@
       var id = d.dataset.del;
       GZDB.deleteMap(id).then(function () { if (id === cur.id) openMap(blankMap()); else refreshMaps(); });
     }
+  });
+  $('mapList').addEventListener('keydown', function (ev) {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList.contains('pick')) { ev.preventDefault(); ev.target.click(); }
   });
   $('histList').addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-restore]'); if (!b) return;
