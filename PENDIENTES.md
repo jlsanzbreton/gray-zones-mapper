@@ -10,7 +10,7 @@ Estado a 21-11-2026: **publicado**. El sitio `grayzones` de Netlify despliega `m
   - Production branch: `main`
 - [x] **Branch deploys:** activar para `dev` (vista previa en `dev--grayzones.netlify.app`).
 - [x] **Domain management:** poner `grayzonesmapper.com` como dominio **principal**. grayzonemapper.com y los `www` redirigen a él.
-- [ ] **Forms:** activar la detección de formularios (Site configuration → Forms) para el feedback de `/v2/` (formulario `gz-feedback`). Configurar el aviso por correo si se quiere.
+- [x] **Forms:** activar la detección de formularios (Site configuration → Forms) para el feedback de `/v2/` (formulario `gz-feedback`). Configurar el aviso por correo si se quiere.
 
 ## 2. Comprobar en producción: Claude
 
@@ -40,12 +40,12 @@ Estado a 21-11-2026: **publicado**. El sitio `grayzones` de Netlify despliega `m
 - [ ] Renovar `Expires` en `/.well-known/security.txt` antes de noviembre de 2027.
 - [ ] Si algún día vuelve la lista de correo: política de privacidad con consentimiento y, si hay actividad económica, aviso legal con NIF y domicilio (LSSI).
 
-## 5. Versión de prueba v2 (`/v2/`, rama `v2-matriz-diario`)
+## 5. Matriz v2 en `/app/` (rama `v2-matriz-diario`)
 
 Matriz con el criterio «sin decidir» y diario de elementos por lente, según `propuesta-matriz-diario-v2.3`. Guarda los mapas solo en el navegador (IndexedDB, `v2/db.js`). Colores: `paleta-B-v1.4/palette.json`.
 
 - [ ] José revisa la vista previa antes de fusionar nada en `dev` o `main`.
-- [ ] Activar Netlify Forms (punto 1) y comprobar un envío real del feedback.
+- [x] Activar Netlify Forms y comprobar un envío real del feedback (llega por correo).
 - [ ] Revisar los textos ES y, sobre todo, la traducción EN (hecha por Claude, sin revisión).
-- [ ] Cuando la prueba termine: decidir si `/v2/` sustituye a `/app/` (subir `VERSION` del service worker y redirigir enlaces v1 con aviso).
-- Al cambiar `v2/app.js` o `v2/db.js`, sube el `?v=` de su `<script>` en `v2/index.html`: el service worker sirve primero la copia en caché.
+- [x] La v2 sustituye a `/app/` (José, 02-12-2026). Los enlaces v1 (`#3121`) se abren con el aviso de escala anterior; `/v2/` redirige a `/app/`.
+- Al cambiar `app/app.js` o `app/db.js`, sube el `?v=` de su `<script>` en `app/index.html` **y** en la lista `PRECACHE` de `sw.js`, y sube `VERSION`.

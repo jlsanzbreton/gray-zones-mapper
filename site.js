@@ -12,11 +12,11 @@
     a.href = 'mailto:' + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
     if (!a.classList.contains('btn')) a.textContent = addr;
   });
-  // «Volver»: si se llega desde la versión de prueba (/v2/), vuelve allí y no a la portada.
+  // «Volver»: si se llega desde la matriz (/app/), vuelve allí y no a la portada.
   document.querySelectorAll('.js-back').forEach(function (a) {
     try {
       var r = new URL(document.referrer);
-      if (r.origin === location.origin && r.pathname.indexOf('/v2/') === 0) a.href = r.pathname;
+      if (r.origin === location.origin && r.pathname.indexOf('/app/') === 0) a.href = r.pathname;
     } catch (e) {}
   });
   // Botón «volver arriba»: aparece al bajar más de tres cuartos de pantalla.
