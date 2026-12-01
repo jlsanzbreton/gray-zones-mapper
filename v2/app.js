@@ -18,7 +18,9 @@
       titlePh: 'Escribe aquí la decisión que vas a mapear', titleTip: 'Opcional. Se guarda solo en tu dispositivo y sale en la ficha; nunca va en el enlace. Usa roles, no nombres de personas.',
       legend: '<b>1</b> decidido · <b>2</b> pendientes · <b>3</b> crítico sin decidir', fbOpen: '¿Te ha servido? Danos tu opinión',
       prev: '← Anterior', next: 'Siguiente →', lensOf: 'Lente {i} de 4', themeL: 'Tema claro', themeD: 'Tema oscuro', themeS: 'Como el sistema',
-      openMark: 'abierto', mapsEmptyTitle: 'Aquí aparecerán tus mapas.', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
+      openMark: 'abierto', mMode: 'Modo', mFile: 'Archivo', mView: 'Ver', mHelp: 'Ayuda', explain: 'Explicación del resultado',
+      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', nextL: 'Lente siguiente', of4: '{i} de 4',
+      sPri: 'Prioridad: {l} ({n})', sFirst: 'Primero: mira {l}', sTC: 'Primero: revisa lente a lente', sNone: 'Sin prioridad', mapsEmptyTitle: 'Aquí aparecerán tus mapas.', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
       intro: 'Piensa en <strong>una decisión concreta</strong>. En cada lente, la pregunta te ayuda a <strong>encontrar</strong> cosas; la cifra dice cuánto queda <strong>sin decidir</strong>. No cuenta cuántas cosas encuentras, sino si están decididas. <strong>Crítico</strong> = si falla, tumba la decisión.',
       titleLabel: 'Decisión que vas a mapear (opcional)', titleHint: 'Solo en tu dispositivo y en la ficha. Nunca va en el enlace. Usa roles, no nombres de personas.',
       modeLabel: 'Modo', modeQ: 'Rápido', modeD: 'Con diario',
@@ -106,7 +108,9 @@
       titlePh: 'Write the decision you are mapping here', titleTip: 'Optional. Saved only on your device and shown on the sheet; never in the link. Use roles, not people\'s names.',
       legend: '<b>1</b> decided · <b>2</b> open items · <b>3</b> critical, undecided', fbOpen: 'Was it useful? Give us your feedback',
       prev: '← Previous', next: 'Next →', lensOf: 'Lens {i} of 4', themeL: 'Light theme', themeD: 'Dark theme', themeS: 'Same as system',
-      openMark: 'open', mapsEmptyTitle: 'Your maps will appear here.', theme: 'Light / dark', legal: 'Legal notice and privacy',
+      openMark: 'open', mMode: 'Mode', mFile: 'File', mView: 'View', mHelp: 'Help', explain: 'Explanation of the result',
+      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', nextL: 'Next lens', of4: '{i} of 4',
+      sPri: 'Priority: {l} ({n})', sFirst: 'First: look at {l}', sTC: 'First: check lens by lens', sNone: 'No priority', mapsEmptyTitle: 'Your maps will appear here.', theme: 'Light / dark', legal: 'Legal notice and privacy',
       intro: 'Think of <strong>one specific decision</strong>. In each lens, the question helps you <strong>find</strong> things; the score says how much is still <strong>undecided</strong>. It does not count how many things you find, only whether they are decided. <strong>Critical</strong> = if it fails, it brings the decision down.',
       titleLabel: 'Decision you are mapping (optional)', titleHint: 'Only on your device and on the sheet. Never in the link. Use roles, not people\'s names.',
       modeLabel: 'Mode', modeQ: 'Quick', modeD: 'With diary',
@@ -512,11 +516,10 @@
     $('lensPanel').setAttribute('aria-labelledby', 'tab-' + k);
     $('lensPanel').innerHTML = '<section class="lens" data-k="' + k + '">' +
       '<div class="lens-top"><span class="lens-name"><span class="ln">' + nm(k) + '</span>' + (l.gl[k] ? ' · ' + l.gl[k] : '') + '</span>' +
-      '<span class="small muted">' + fill(l.lensOf, { i: i + 1 }) + ' <button type="button" class="qm tip-l" aria-label="' + esc(l.axis[k]) + '" data-tip="' + esc(cap(l.axis[k]) + ' · ' + l[GROUP[k]]) + '">?</button></span></div>' +
+      '<span class="row"><span class="lens-nav"><button type="button" data-nav="-1" aria-label="' + l.prevL + '"' + (i === 0 ? ' disabled' : '') + '>‹</button><span class="small muted">' + fill(l.of4, { i: i + 1 }) + '</span><button type="button" data-nav="1" aria-label="' + l.nextL + '"' + (i === 3 ? ' disabled' : '') + '>›</button></span>' +
+      '<button type="button" class="qm tip-l" aria-label="' + esc(l.axis[k]) + '" data-tip="' + esc(cap(l.axis[k]) + ' · ' + l[GROUP[k]]) + '">?</button></span></div>' +
       '<p class="q" id="q-' + k + '">' + l.q[k] + '</p><div data-body>' + lensBodyHTML(k) + '</div>' +
-      '<div class="look" data-look hidden>' + l.look + '</div><div class="scbadge" data-sc hidden>' + l.sc + '</div>' +
-      '<div class="lens-nav"><button type="button" class="btn ghost xs" data-nav="-1"' + (i === 0 ? ' disabled' : '') + '>' + l.prev + '</button>' +
-      '<button type="button" class="btn ghost xs" data-nav="1"' + (i === 3 ? ' disabled' : '') + '>' + l.next + '</button></div></section>';
+      '<div class="look" data-look hidden>' + l.look + '</div><div class="scbadge" data-sc hidden>' + l.sc + '</div></section>';
   }
   function setActive(k, focusTab) {
     active = k;
@@ -562,6 +565,8 @@
     $('bands').innerHTML = bandsHTML(an);
     $('verdict').innerHTML = verdictHTML(an);
     $('readings').innerHTML = readingsHTML(an);
+    $('explainSum').textContent = focusShort(an);
+    $('explain').hidden = an.st === 'empty';
     $('bbCode').textContent = codeStr(an);
     $('bbBand').textContent = an.st === 'empty' ? '' : an.st === 'toconfirm' ? l.toConfirm : an.st === 'incomplete' ? (an.minBand ? l.bands[an.minBand] + ' · ' + l.provisional : '—') : l.bands[an.minBand];
     $('fbCodeShow').textContent = hs ? fill(l.fbCode, { c: '#' + hs }) : l.fbNoCode;
@@ -585,8 +590,17 @@
   }
   function syncSetup() {
     $('title').value = cur.title;
-    $('modeQ').setAttribute('aria-pressed', cur.mode === 'q' ? 'true' : 'false');
-    $('modeD').setAttribute('aria-pressed', cur.mode === 'd' ? 'true' : 'false');
+    $('modeQ').setAttribute('aria-checked', cur.mode === 'q' ? 'true' : 'false');
+    $('modeD').setAttribute('aria-checked', cur.mode === 'd' ? 'true' : 'false');
+    $('modeLabel').textContent = cur.mode === 'q' ? L().modeQ : L().modeD;
+  }
+  function focusShort(an) {
+    var l = L();
+    if (an.st === 'empty') return '';
+    if (an.st === 'incomplete') return fill(l.sFirst, { l: list(an.miss) });
+    if (an.st === 'toconfirm') return l.sTC;
+    if (an.minBand === 0) return l.sNone;
+    return fill(l.sPri, { l: list(an.primary), n: an.max });
   }
   function fullRender() { staticTexts(); syncSetup(); buildTabs(); buildPanel(); render(); refreshMaps(); }
 
@@ -856,7 +870,30 @@
   }
   $('modeQ').addEventListener('click', function () { setMode('q'); });
   $('modeD').addEventListener('click', function () { setMode('d'); });
-  $('mapsBtn').addEventListener('click', function () { if ($('drawer').classList.contains('open')) closeDrawer(); else openDrawer(); });
+  $('mapsBtn').addEventListener('click', function () { closeMenus(); openDrawer(); });
+  $('printMenuBtn').addEventListener('click', function () { closeMenus(); renderFicha(); saveVersion(true); window.print(); });
+  /* Menús desplegables de la cabecera */
+  function closeMenus(except) {
+    document.querySelectorAll('.dd.open').forEach(function (d) { if (d !== except) { d.classList.remove('open'); d.querySelector('.ddb').setAttribute('aria-expanded', 'false'); } });
+  }
+  document.querySelectorAll('.dd').forEach(function (dd) {
+    var b = dd.querySelector('.ddb'), items = function () { return Array.prototype.slice.call(dd.querySelectorAll('.ddm [role^="menuitem"]')); };
+    b.addEventListener('click', function () {
+      var open = !dd.classList.contains('open'); closeMenus(dd);
+      dd.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+      if (open) { var it = items()[0]; if (it) it.focus(); }
+    });
+    b.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); if (!dd.classList.contains('open')) b.click(); else items()[0].focus(); } });
+    dd.querySelector('.ddm').addEventListener('keydown', function (e) {
+      var its = items(), i = its.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); its[(i + 1) % its.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); its[(i - 1 + its.length) % its.length].focus(); }
+      else if (e.key === 'Escape') { e.stopPropagation(); closeMenus(); b.focus(); }
+      else if (e.key === 'Tab') closeMenus();
+    });
+    dd.querySelector('.ddm').addEventListener('click', function (e) { if (e.target.closest('[role^="menuitem"]')) closeMenus(); });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.dd')) closeMenus(); });
   $('drawerClose').addEventListener('click', closeDrawer);
   $('scrim').addEventListener('click', closeDrawer);
   $('title').addEventListener('input', function (e) { cur.title = e.target.value.slice(0, 140); touch(); });
