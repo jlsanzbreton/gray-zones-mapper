@@ -614,17 +614,20 @@
   /* ===== Render del resultado ===== */
   var bannerLock = false;
   var booting = true; // no tocar la URL hasta haber leído el enlace de entrada
+  // Solo toca el DOM si el contenido cambia: escribir en una línea no debe repintar el mapa ni el resultado.
+  function setHTML(id, html) { var el = $(id); if (el._h !== html) { el.innerHTML = html; el._h = html; return true; } return false; }
   function render() {
     var an = analyze(), l = L(), hs = hashStr(an);
     syncLensUI(an);
     var gh = pickGhost(an);
-    $('map').innerHTML = mapSVG(an, { ghost: gh });
+    setHTML('map', mapSVG(an, { ghost: gh }).replace(/gzm\d+h/g, 'gzmh'));
     $('ghostKey').hidden = !gh;
     if (gh) { $('ghostKey').title = gh.title; $('ghostKey').querySelector('span').textContent = L().ghostKey; }
-    $('bands').innerHTML = bandsHTML(an);
+    setHTML('bands', bandsHTML(an));
     $('bands').classList.toggle('has-on', an.st === 'band' || an.st === 'toconfirm' || (an.st === 'incomplete' && an.minBand > 0));
-    $('verdict').innerHTML = verdictHTML(an);
-    $('result').innerHTML = resultHTML(an, hs);
+    setHTML('verdict', verdictHTML(an));
+    var wasEmpty = $('result').classList.contains('empty') || !$('result')._h;
+    if (setHTML('result', resultHTML(an, hs)) && wasEmpty && an.st !== 'empty') { var r = $('result'); r.classList.remove('appear'); void r.offsetWidth; r.classList.add('appear'); }
     $('result').classList.toggle('empty', an.st === 'empty');
     $('bbCode').textContent = codeStr(an);
     $('bbBand').textContent = an.st === 'empty' ? '' : an.st === 'toconfirm' ? l.toConfirm : an.st === 'incomplete' ? (an.minBand ? l.bands[an.minBand] + ' · ' + l.provisional : '—') : l.bands[an.minBand];
