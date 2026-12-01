@@ -19,7 +19,7 @@
       legend: '<b>1</b> decidido · <b>2</b> pendientes · <b>3</b> crítico sin decidir', fbOpen: '¿Te ha servido? Danos tu opinión',
       prev: '← Anterior', next: 'Siguiente →', lensOf: 'Lente {i} de 4', themeL: 'Tema claro', themeD: 'Tema oscuro', themeS: 'Como el sistema',
       openMark: 'abierto', mMode: 'Modo', mFile: 'Archivo', mView: 'Ver', mHelp: 'Ayuda', explain: 'Explicación del resultado',
-      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', nextLens: 'Siguiente lente →', toExplain: 'Ver la explicación →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
+      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', saveErr: 'Este navegador no ha guardado el mapa ({e}). Exporta una copia desde Archivo → Mis mapas.', savedOk: 'Guardado en este dispositivo · {t}', storeState: 'Estado del guardado', nextLens: 'Siguiente lente →', toExplain: 'Ver la explicación →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
       sPri: 'Prioridad: {l} ({n})', sFirst: 'Primero: mira {l}', sTC: 'Primero: revisa lente a lente', sNone: 'Sin prioridad', mapsEmptyTitle: 'Aquí aparecerán tus mapas.', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
       intro: 'Piensa en <strong>una decisión concreta</strong>. En cada lente, la pregunta te ayuda a <strong>encontrar</strong> cosas; la cifra dice cuánto queda <strong>sin decidir</strong>. No cuenta cuántas cosas encuentras, sino si están decididas. <strong>Crítico</strong> = si falla, tumba la decisión.',
       titleLabel: 'Decisión que vas a mapear (opcional)', titleHint: 'Solo en tu dispositivo y en la ficha. Nunca va en el enlace. Usa roles, no nombres de personas.',
@@ -109,7 +109,7 @@
       legend: '<b>1</b> decided · <b>2</b> open items · <b>3</b> critical, undecided', fbOpen: 'Was it useful? Give us your feedback',
       prev: '← Previous', next: 'Next →', lensOf: 'Lens {i} of 4', themeL: 'Light theme', themeD: 'Dark theme', themeS: 'Same as system',
       openMark: 'open', mMode: 'Mode', mFile: 'File', mView: 'View', mHelp: 'Help', explain: 'Explanation of the result',
-      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', nextLens: 'Next lens →', toExplain: 'See the explanation →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
+      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', saveErr: 'This browser did not save the map ({e}). Export a copy from File → My maps.', savedOk: 'Saved on this device · {t}', storeState: 'Saving status', nextLens: 'Next lens →', toExplain: 'See the explanation →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
       sPri: 'Priority: {l} ({n})', sFirst: 'First: look at {l}', sTC: 'First: check lens by lens', sNone: 'No priority', mapsEmptyTitle: 'Your maps will appear here.', theme: 'Light / dark', legal: 'Legal notice and privacy',
       intro: 'Think of <strong>one specific decision</strong>. In each lens, the question helps you <strong>find</strong> things; the score says how much is still <strong>undecided</strong>. It does not count how many things you find, only whether they are decided. <strong>Critical</strong> = if it fails, it brings the decision down.',
       titleLabel: 'Decision you are mapping (optional)', titleHint: 'Only on your device and on the sheet. Never in the link. Use roles, not people\'s names.',
@@ -588,6 +588,7 @@
     $('langEs').setAttribute('aria-pressed', lang === 'es'); $('langEn').setAttribute('aria-pressed', lang === 'en');
     $('legalLink').href = lang === 'es' ? '/legal/' : '/en/legal/';
     $('storeNote').textContent = storeOK ? l.storeNote : l.noStore;
+    renderSaveState();
     $('title').placeholder = l.titlePh;
     $('titleTip').setAttribute('data-tip', l.titleTip); $('titleTip').setAttribute('aria-label', l.titleTip);
     $('howBtn2').setAttribute('data-tip', l.howTitle); $('howBtn2').setAttribute('aria-label', l.howTitle);
@@ -667,14 +668,20 @@
     clearTimeout(saveT);
     saveT = setTimeout(saveNow, 300);
   }
-  var persistAsked = false;
+  var persistAsked = false, lastSave = null, saveErrShown = false;
   function saveNow() {
     clearTimeout(saveT);
     if (!storeOK || !hasContent(cur)) return Promise.resolve();
     if (!persistAsked && navigator.storage && navigator.storage.persist) { persistAsked = true; navigator.storage.persist().catch(function () {}); }
     var snap = JSON.parse(JSON.stringify(cur));
     return GZDB.put('maps', snap).then(function () { return GZDB.put('meta', { key: 'current', id: cur.id }); })
-      .then(refreshMaps, function () {});
+      .then(function () { lastSave = { ok: true, at: Date.now() }; saveErrShown = false; refreshMaps(); },
+        function (err) {
+          var e = (err && (err.name || err.message)) || 'error';
+          lastSave = { ok: false, at: Date.now(), e: e };
+          if (!saveErrShown) { saveErrShown = true; toast(fill(L().saveErr, { e: e }), 9000); }
+          refreshMaps();
+        });
   }
   function analyzeMap(m) { var saved = cur; cur = normMap(m); var an = analyze(), code = codeStr(an); cur = saved; return { an: an, code: code }; }
   function bandName(an) {
@@ -684,7 +691,14 @@
     if (an.st === 'incomplete') return an.minBand ? l.bands[an.minBand] + ' · ' + l.provisional : (lang === 'es' ? 'Incompleto' : 'Incomplete');
     return l.bands[an.minBand];
   }
+  function renderSaveState() {
+    var l = L(), el = $('saveState'); if (!el) return;
+    if (!lastSave) { el.textContent = ''; return; }
+    el.textContent = lastSave.ok ? fill(l.savedOk, { t: new Date(lastSave.at).toLocaleTimeString(lang === 'es' ? 'es-ES' : 'en-GB') }) : fill(l.saveErr, { e: lastSave.e });
+    el.className = 'small ' + (lastSave.ok ? 'ok' : 'err');
+  }
   function refreshMaps() {
+    renderSaveState();
     var l = L(), loc = lang === 'es' ? 'es-ES' : 'en-GB';
     if (!storeOK) { $('mapList').innerHTML = ''; $('histList').innerHTML = ''; $('mapsCount').textContent = ''; return; }
     GZDB.all('maps').then(function (maps) {
@@ -995,7 +1009,7 @@
     ev.target.value = '';
   });
   var toastT;
-  function toast(msg) { var t = $('toast'); t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(function () { t.textContent = ''; }, 3000); }
+  function toast(msg, ms) { var t = $('toast'); t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(function () { t.textContent = ''; }, ms || 3000); }
   $('copyBtn').addEventListener('click', function () {
     var hs = hashStr(); var url = location.origin + location.pathname + (hs ? '#' + hs : '');
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast(L().copied); }, function () { toast(L().copyFail); });
@@ -1038,7 +1052,13 @@
   GZDB.available().then(function (ok) {
     storeOK = ok;
     staticTexts();
-    var loadSaved = ok ? GZDB.get('meta', 'current').then(function (m) { return m ? GZDB.get('maps', m.id) : null; }) : Promise.resolve(null);
+    if (!ok) toast(fill(L().saveErr, { e: 'IndexedDB' }), 9000);
+    var loadSaved = ok ? GZDB.get('meta', 'current').then(function (m) { return m ? GZDB.get('maps', m.id) : null; })
+      .then(function (map) {
+        if (map) return map;
+        // Sin marca de mapa abierto: abre el más reciente.
+        return GZDB.all('maps').then(function (all) { all.sort(function (a, b) { return b.updated - a.updated; }); return all[0] || null; });
+      }) : Promise.resolve(null);
     return loadSaved.then(function (map) {
       booting = false;
       // Al recargar, la URL trae el código del mapa abierto: si coincide, se abre el guardado (con su diario).
