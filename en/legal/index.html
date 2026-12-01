@@ -11,11 +11,13 @@
 <link rel="alternate" hreflang="en" href="https://grayzonesmapper.com/en/legal/">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/theme.js"></script>
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2')}
 :root{--paper:#101214;--panel:#171A1D;--line:#363B41;--ink:#F0ECE3;--text:#BAB7AF;--muted:#908D86;--mark:#D9AB62;
   --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
-@media (prefers-color-scheme: light){:root{--paper:#F3F2EE;--panel:#FBFAF8;--line:#D2D0CA;--ink:#121416;--text:#43464A;--muted:#5C5F63;--mark:#87591A;color-scheme:light}}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--paper:#F3F2EE;--panel:#FBFAF8;--line:#D2D0CA;--ink:#121416;--text:#43464A;--muted:#5C5F63;--mark:#87591A;color-scheme:light}}
+:root[data-theme="light"]{--paper:#F3F2EE;--panel:#FBFAF8;--line:#D2D0CA;--ink:#121416;--text:#43464A;--muted:#5C5F63;--mark:#87591A;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--text);font:400 15.5px/1.65 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 strong,b{font-weight:500;color:var(--ink)}
