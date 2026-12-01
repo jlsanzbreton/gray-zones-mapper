@@ -19,7 +19,7 @@
       legend: '<b>1</b> decidido · <b>2</b> pendientes · <b>3</b> crítico sin decidir', fbOpen: '¿Te ha servido? Danos tu opinión',
       prev: '← Anterior', next: 'Siguiente →', lensOf: 'Lente {i} de 4', themeL: 'Tema claro', themeD: 'Tema oscuro', themeS: 'Como el sistema',
       openMark: 'abierto', mMode: 'Modo', mFile: 'Archivo', mView: 'Ver', mHelp: 'Ayuda', explain: 'Explicación del resultado',
-      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', saveErr: 'Este navegador no ha guardado el mapa ({e}). Exporta una copia desde Archivo → Mis mapas.', savedOk: 'Guardado en este dispositivo · {t}', storeState: 'Estado del guardado', nextLens: 'Siguiente lente →', toExplain: 'Ver la explicación →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
+      modeQd: 'Eliges la cifra con los criterios · 2 min', modeDd: 'Apuntas cada cosa; la cifra sale sola', prevL: 'Lente anterior', needTitle: 'Sin título no se guarda. Escribe uno para guardar el mapa en tu dispositivo.', needTitleToast: 'Ponle un título al mapa para guardarlo.', vAuto: 'antes de los cambios', vManual: 'guardada a mano', vRestore: 'antes de restaurar', vNow: 'ahora', saveErr: 'Este navegador no ha guardado el mapa ({e}). Exporta una copia desde Archivo → Mis mapas.', savedOk: 'Guardado en este dispositivo · {t}', storeState: 'Estado del guardado', nextLens: 'Siguiente lente →', toExplain: 'Ver la explicación →', noteNudge: '¿Qué has visto y qué has decidido? Una línea basta (Enter para seguir).', nextL: 'Lente siguiente', of4: '{i} de 4',
       sPri: 'Prioridad: {l} ({n})', sFirst: 'Primero: mira {l}', sTC: 'Primero: revisa lente a lente', sNone: 'Sin prioridad', mapsEmptyTitle: 'Aquí aparecerán tus mapas.', theme: 'Claro / oscuro', legal: 'Aviso legal y privacidad',
       intro: 'Piensa en <strong>una decisión concreta</strong>. En cada lente, la pregunta te ayuda a <strong>encontrar</strong> cosas; la cifra dice cuánto queda <strong>sin decidir</strong>. No cuenta cuántas cosas encuentras, sino si están decididas. <strong>Crítico</strong> = si falla, tumba la decisión.',
       titleLabel: 'Decisión que vas a mapear (opcional)', titleHint: 'Solo en tu dispositivo y en la ficha. Nunca va en el enlace. Usa roles, no nombres de personas.',
@@ -109,7 +109,7 @@
       legend: '<b>1</b> decided · <b>2</b> open items · <b>3</b> critical, undecided', fbOpen: 'Was it useful? Give us your feedback',
       prev: '← Previous', next: 'Next →', lensOf: 'Lens {i} of 4', themeL: 'Light theme', themeD: 'Dark theme', themeS: 'Same as system',
       openMark: 'open', mMode: 'Mode', mFile: 'File', mView: 'View', mHelp: 'Help', explain: 'Explanation of the result',
-      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', saveErr: 'This browser did not save the map ({e}). Export a copy from File → My maps.', savedOk: 'Saved on this device · {t}', storeState: 'Saving status', nextLens: 'Next lens →', toExplain: 'See the explanation →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
+      modeQd: 'You pick the score from the criteria · 2 min', modeDd: 'You note each thing; the score works itself out', prevL: 'Previous lens', needTitle: 'Untitled maps are not saved. Write a title to save the map on your device.', needTitleToast: 'Give the map a title to save it.', vAuto: 'before the changes', vManual: 'saved by hand', vRestore: 'before restoring', vNow: 'now', saveErr: 'This browser did not save the map ({e}). Export a copy from File → My maps.', savedOk: 'Saved on this device · {t}', storeState: 'Saving status', nextLens: 'Next lens →', toExplain: 'See the explanation →', noteNudge: 'What did you see and what did you decide? One line is enough (Enter to continue).', nextL: 'Next lens', of4: '{i} of 4',
       sPri: 'Priority: {l} ({n})', sFirst: 'First: look at {l}', sTC: 'First: check lens by lens', sNone: 'No priority', mapsEmptyTitle: 'Your maps will appear here.', theme: 'Light / dark', legal: 'Legal notice and privacy',
       intro: 'Think of <strong>one specific decision</strong>. In each lens, the question helps you <strong>find</strong> things; the score says how much is still <strong>undecided</strong>. It does not count how many things you find, only whether they are decided. <strong>Critical</strong> = if it fails, it brings the decision down.',
       titleLabel: 'Decision you are mapping (optional)', titleHint: 'Only on your device and on the sheet. Never in the link. Use roles, not people\'s names.',
@@ -590,6 +590,7 @@
     $('storeNote').textContent = storeOK ? l.storeNote : l.noStore;
     renderSaveState();
     $('title').placeholder = l.titlePh;
+    $('titleHint').textContent = l.needTitle;
     $('titleTip').setAttribute('data-tip', l.titleTip); $('titleTip').setAttribute('aria-label', l.titleTip);
     $('howBtn2').setAttribute('data-tip', l.howTitle); $('howBtn2').setAttribute('aria-label', l.howTitle);
     $('legendTxt').innerHTML = l.legend;
@@ -659,19 +660,36 @@
   /* ===== Guardado local ===== */
   var saveT = null;
   function hasContent(m) {
-    return !!(m.title.trim() || m.elements.length ||
-      K.some(function (k) { var x = m.lenses[k]; return x.q !== null || x.note.trim() || x.reviewed; }));
+    return !!(m.elements.length || K.some(function (k) { var x = m.lenses[k]; return x.q !== null || x.note.trim() || x.reviewed; }));
+  }
+  // Solo se guarda un mapa con título (así no se acumulan mapas sin nombre).
+  function canSave(m) { return !!m.title.trim(); }
+  // Versiones automáticas: al reabrir un mapa guardado y cambiar su código, se guarda antes cómo estaba (una vez por sesión).
+  // Un mapa nuevo no crea versiones mientras se rellena por primera vez.
+  var base = null; // { data, code, saved, snapped }
+  function setBase(saved) { base = { data: JSON.parse(JSON.stringify(cur)), code: codeStr(analyze()), saved: !!saved, snapped: false }; }
+  function maybeAutoVersion() {
+    if (!storeOK || !base || !base.saved || base.snapped || !canSave(cur)) return;
+    if (codeStr(analyze()) === base.code) return;
+    base.snapped = true;
+    GZDB.put('versions', { id: uid(), mapId: cur.id, at: base.data.updated || Date.now(), code: base.code, kind: 'auto', data: base.data }).then(refreshMaps, function () {});
+  }
+  function syncTitleHint() {
+    var h = $('titleHint'); if (!h) return;
+    h.hidden = !(storeOK && hasContent(cur) && !canSave(cur));
   }
   function touch() {
     cur.updated = Date.now();
     if (transient) { transient = null; clearBanners(); }
+    maybeAutoVersion();
+    syncTitleHint();
     clearTimeout(saveT);
     saveT = setTimeout(saveNow, 300);
   }
   var persistAsked = false, lastSave = null, saveErrShown = false;
   function saveNow() {
     clearTimeout(saveT);
-    if (!storeOK || !hasContent(cur)) return Promise.resolve();
+    if (!storeOK || !canSave(cur)) return Promise.resolve();
     if (!persistAsked && navigator.storage && navigator.storage.persist) { persistAsked = true; navigator.storage.persist().catch(function () {}); }
     var snap = JSON.parse(JSON.stringify(cur));
     return GZDB.put('maps', snap).then(function () { return GZDB.put('meta', { key: 'current', id: cur.id }); })
@@ -715,17 +733,21 @@
     }).catch(function () {});
     GZDB.versionsOf(cur.id).then(function (vs) {
       if (!vs.length) { $('histList').innerHTML = '<p class="empty-note">' + l.noHist + '</p>'; return; }
-      $('histList').innerHTML = vs.map(function (v) {
-        return '<div class="card"><span class="ct small">' + new Date(v.at).toLocaleString(loc) + '</span><span class="cc">' + esc(v.code || '') + '</span>' +
-          '<span class="cm"></span><span class="ca"><button type="button" class="btn xs" data-restore="' + esc(v.id) + '">' + l.restore + '</button></span></div>';
+      var now = '<div class="card cur"><span class="ct small">' + l.vNow + '</span><span class="cc">' + esc(codeStr(analyze())) + '</span><span class="cm">' + esc(bandName(analyze())) + '</span><span class="ca"></span></div>';
+      $('histList').innerHTML = now + vs.map(function (v) {
+        var r = analyzeMap(v.data), kind = v.kind === 'auto' ? l.vAuto : v.kind === 'restore' ? l.vRestore : l.vManual;
+        return '<div class="card"><span class="ct small">' + new Date(v.at).toLocaleString(loc) + '</span><span class="cc">' + esc(v.code || r.code) + '</span>' +
+          '<span class="cm">' + esc(bandName(r.an)) + ' · ' + kind + '</span><span class="ca"><button type="button" class="btn xs" data-restore="' + esc(v.id) + '">' + l.restore + '</button></span></div>';
       }).join('');
     }).catch(function () {});
   }
   function saveVersion(silent) {
     if (!storeOK || !hasContent(cur)) return;
+    if (!canSave(cur)) { if (!silent) { toast(L().needTitleToast); $('title').focus(); } return; }
     if (transient) { transient = null; clearBanners(); }
     saveNow().then(function () {
-      return GZDB.put('versions', { id: uid(), mapId: cur.id, at: Date.now(), code: codeStr(analyze()), data: JSON.parse(JSON.stringify(cur)) });
+      if (base) base.snapped = true; // ya hay una versión de este estado
+      return GZDB.put('versions', { id: uid(), mapId: cur.id, at: Date.now(), code: codeStr(analyze()), kind: 'manual', data: JSON.parse(JSON.stringify(cur)) });
     }).then(function () { refreshMaps(); if (!silent) toast(L().versionSaved); }).catch(function () {});
   }
   // Normaliza cualquier mapa (guardado o importado): solo campos conocidos, tipos y longitudes acotados.
@@ -756,9 +778,11 @@
   function openMap(m, why) {
     clearTimeout(saveT);
     cur = normMap(m); transient = why || null;
+    setBase(!why && canSave(cur));
     var firstMissing = K.filter(function (k) { return val(k) === null; })[0];
     active = firstMissing || 'OR';
     fullRender();
+    syncTitleHint();
   }
   function newMap() {
     saveNow();
@@ -969,8 +993,10 @@
     if (!window.confirm(L().restoreConfirm)) return;
     GZDB.versionsOf(cur.id).then(function (vs) {
       var v = vs.filter(function (x) { return x.id === b.dataset.restore; })[0]; if (!v) return;
-      var m = normMap(v.data); m.id = cur.id; m.updated = Date.now();
-      openMap(m); touch(); closeDrawer();
+      var before = JSON.parse(JSON.stringify(cur));
+      GZDB.put('versions', { id: uid(), mapId: cur.id, at: Date.now(), code: codeStr(analyze()), kind: 'restore', data: before }).catch(function () {});
+      var m = normMap(v.data); m.id = cur.id; m.title = m.title || before.title; m.updated = Date.now();
+      openMap(m); base.snapped = true; touch(); closeDrawer();
     });
   });
   $('wipeBtn').addEventListener('click', function () {

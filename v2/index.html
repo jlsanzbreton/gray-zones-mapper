@@ -164,6 +164,7 @@ button{cursor:pointer}
 @keyframes lensIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .next-row{display:flex;justify-content:flex-end;margin-top:8px}
 [hidden]{display:none!important}
+.title-hint{margin:4px 0 0;font-size:12.5px;color:var(--accent-text)}
 #saveState{margin:6px 0 10px}
 #saveState.ok{color:var(--mitigation)}
 #saveState.err{color:var(--loss)}
@@ -401,6 +402,7 @@ textarea{width:100%;min-height:80px;background:transparent;border:1px solid var(
       <input id="title" type="text" maxlength="140" autocomplete="off">
       <button type="button" class="qm tip-l" id="titleTip" aria-label="">?</button>
     </div>
+    <p class="title-hint" id="titleHint" hidden></p>
     <div id="banners" role="region" aria-live="polite"></div>
     <div class="mapbox" id="map"></div>
     <div class="legend"><span id="legendTxt"></span><button type="button" class="qm" id="howBtn2" aria-label="">?</button></div>
@@ -502,6 +504,6 @@ textarea{width:100%;min-height:80px;background:transparent;border:1px solid var(
 
 <script src="/site.js" defer></script>
 <script src="/v2/db.js?v=1" defer></script>
-<script src="/v2/app.js?v=6" defer></script>
+<script src="/v2/app.js?v=7" defer></script>
 </body>
 </html>
