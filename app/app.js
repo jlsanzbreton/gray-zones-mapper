@@ -37,7 +37,7 @@
       wipeConfirm: '¿Borrar todos los mapas e historiales de este dispositivo? No se puede deshacer.',
       delConfirm: '¿Borrar este mapa y su historial? No se puede deshacer.', restoreConfirm: '¿Sustituir el mapa abierto por esta versión?',
       importOk: 'Importados: {n} mapas.', importBad: 'El archivo no es una exportación válida de Gray Zones Mapper.',
-      versionSaved: 'Versión guardada.', exportMenu: 'Exportar mis mapas (JSON)', importMenu: 'Importar mapas (JSON)', exportNone: 'No hay mapas guardados que exportar. Ponle título al mapa para guardarlo.', exportErr: 'No se pudo preparar la exportación.', syncedTab: 'Este mapa se ha actualizado desde otra pestaña.', conflictTab: 'Este mapa había cambiado en otra pestaña. He abierto lo más reciente; lo que tenías aquí queda en el historial.', vTab: 'otra pestaña', untitled: '(sin título)', curMark: 'abierto',
+      versionSaved: 'Versión guardada.', exportMenu: 'Exportar mis mapas (JSON)', importMenu: 'Importar mapas (JSON)', exportNone: 'No hay mapas guardados que exportar. Ponle título al mapa para guardarlo.', exportErr: 'No se pudo preparar la exportación.', syncedTab: 'Este mapa se ha actualizado desde otra pestaña.', conflictTab: 'Este mapa también se había cambiado en otra pestaña. Se queda lo que tienes aquí; lo de la otra pestaña está en el historial.', vTab: 'otra pestaña', untitled: '(sin título)', curMark: 'abierto',
       seeFicha: 'Ver ficha', copy: 'Copiar enlace', saveVersion: 'Guardar versión', copied: 'Enlace copiado.', copyFail: 'No se pudo copiar. Copia el enlace de la barra de direcciones.',
       print: 'Imprimir / Guardar PDF', close: 'Cerrar', seeResult: 'Ver resultado',
       noteLabel: 'Una línea: qué has visto y qué has decidido (opcional; sin nombres de personas)',
@@ -130,7 +130,7 @@
       wipeConfirm: 'Delete all maps and histories on this device? This cannot be undone.',
       delConfirm: 'Delete this map and its history? This cannot be undone.', restoreConfirm: 'Replace the open map with this version?',
       importOk: 'Imported: {n} maps.', importBad: 'The file is not a valid Gray Zones Mapper export.',
-      versionSaved: 'Version saved.', exportMenu: 'Export my maps (JSON)', importMenu: 'Import maps (JSON)', exportNone: 'There are no saved maps to export. Give the map a title to save it.', exportErr: 'Could not prepare the export.', syncedTab: 'This map was updated from another tab.', conflictTab: 'This map had changed in another tab. I opened the latest; what you had here is in the history.', vTab: 'other tab', untitled: '(untitled)', curMark: 'open',
+      versionSaved: 'Version saved.', exportMenu: 'Export my maps (JSON)', importMenu: 'Import maps (JSON)', exportNone: 'There are no saved maps to export. Give the map a title to save it.', exportErr: 'Could not prepare the export.', syncedTab: 'This map was updated from another tab.', conflictTab: 'This map had also changed in another tab. What you have here stays; the other tab\'s version is in the history.', vTab: 'other tab', untitled: '(untitled)', curMark: 'open',
       seeFicha: 'See sheet', copy: 'Copy link', saveVersion: 'Save version', copied: 'Link copied.', copyFail: 'Could not copy. Copy the link from the address bar.',
       print: 'Print / Save as PDF', close: 'Close', seeResult: 'See result',
       noteLabel: 'One line: what you saw and what you decided (optional; no people\'s names)',
@@ -773,20 +773,22 @@
   function saveNow() {
     clearTimeout(saveT); saveT = null;
     if (!storeOK || !canSave(cur)) return Promise.resolve();
-    saveQ = saveQ.then(doSave, doSave);
+    // La foto del mapa se toma ahora, no cuando le toque guardar: si entre medias se abre otro mapa, se guarda el que había.
+    var snap = JSON.parse(JSON.stringify(cur)), known = cur.id === snap.id ? diskUpdated : null;
+    var run = function () { return doSave(snap, known); };
+    saveQ = saveQ.then(run, run);
     return saveQ;
   }
-  function doSave() {
-    if (!storeOK || !canSave(cur)) return Promise.resolve();
+  function doSave(snap, known) {
     if (!persistAsked && navigator.storage && navigator.storage.persist) { persistAsked = true; navigator.storage.persist().catch(function () {}); }
-    var snap = JSON.parse(JSON.stringify(cur));
+    if (cur.id === snap.id && diskUpdated !== null) known = diskUpdated; // un guardado anterior de esta pestaña ya lo actualizó
     return GZDB.get('maps', snap.id).then(function (stored) {
-      if (stored && diskUpdated !== null && stored.updated !== diskUpdated && stored.updated !== snap.updated) return onConflict(stored, snap);
-      return GZDB.put('maps', snap).then(function () {
+      var other = stored && known !== null && stored.updated !== known && stored.updated !== snap.updated ? stored : null;
+      return (other ? keepOther(other) : Promise.resolve()).then(function () { return GZDB.put('maps', snap); }).then(function () {
         if (cur.id === snap.id) { diskUpdated = snap.updated; if (cur.updated === snap.updated) dirty = false; }
         if (bc) { try { bc.postMessage({ t: 'saved', id: snap.id, updated: snap.updated }); } catch (e) {} }
         return GZDB.put('meta', { key: 'current', id: snap.id });
-      }).then(function () { lastSave = { ok: true, at: Date.now() }; saveErrShown = false; rememberTab(); refreshMaps(); });
+      }).then(function () { lastSave = { ok: true, at: Date.now() }; saveErrShown = false; if (other) toast(L().conflictTab, 9000); rememberTab(); refreshMaps(); });
     }).catch(function (err) {
       var e = (err && (err.name || err.message)) || 'error';
       lastSave = { ok: false, at: Date.now(), e: e };
@@ -794,13 +796,11 @@
       refreshMaps();
     });
   }
-  // Otra pestaña guardó este mapa mientras aquí se editaba: lo de aquí va al historial y se abre lo más reciente.
-  function onConflict(stored, snap) {
-    var an = analyzeMap(snap);
-    return GZDB.put('versions', { id: uid(), mapId: snap.id, at: snap.updated, code: an.code, kind: 'tab', data: snap }).then(function () {
-      if (cur.id === snap.id) { openMap(stored, null, true); toast(L().conflictTab, 9000); }
-      refreshMaps();
-    });
+  // Otra pestaña guardó este mapa mientras aquí se editaba: manda lo que se está editando aquí,
+  // y lo que había guardado la otra pestaña queda en el historial.
+  function keepOther(stored) {
+    var an = analyzeMap(stored);
+    return GZDB.put('versions', { id: uid(), mapId: stored.id, at: stored.updated, code: an.code, kind: 'tab', data: stored }).then(function () { if (stored.id === cur.id) loadVerCache(); }, function () {});
   }
   // Si otra pestaña guarda el mapa que está abierto aquí y aquí no hay cambios pendientes, se recarga.
   function syncFromDisk(quiet) {
