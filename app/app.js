@@ -37,7 +37,7 @@
       wipeConfirm: '¿Borrar todos los mapas e historiales de este dispositivo? No se puede deshacer.',
       delConfirm: '¿Borrar este mapa y su historial? No se puede deshacer.', restoreConfirm: '¿Sustituir el mapa abierto por esta versión?',
       importOk: 'Importados: {n} mapas.', importBad: 'El archivo no es una exportación válida de Gray Zones Mapper.',
-      versionSaved: 'Versión guardada.', untitled: '(sin título)', curMark: 'abierto',
+      versionSaved: 'Versión guardada.', exportMenu: 'Exportar mis mapas (JSON)', importMenu: 'Importar mapas (JSON)', exportNone: 'No hay mapas guardados que exportar. Ponle título al mapa para guardarlo.', exportErr: 'No se pudo preparar la exportación.', syncedTab: 'Este mapa se ha actualizado desde otra pestaña.', conflictTab: 'Este mapa había cambiado en otra pestaña. He abierto lo más reciente; lo que tenías aquí queda en el historial.', vTab: 'otra pestaña', untitled: '(sin título)', curMark: 'abierto',
       seeFicha: 'Ver ficha', copy: 'Copiar enlace', saveVersion: 'Guardar versión', copied: 'Enlace copiado.', copyFail: 'No se pudo copiar. Copia el enlace de la barra de direcciones.',
       print: 'Imprimir / Guardar PDF', close: 'Cerrar', seeResult: 'Ver resultado',
       noteLabel: 'Una línea: qué has visto y qué has decidido (opcional; sin nombres de personas)',
@@ -130,7 +130,7 @@
       wipeConfirm: 'Delete all maps and histories on this device? This cannot be undone.',
       delConfirm: 'Delete this map and its history? This cannot be undone.', restoreConfirm: 'Replace the open map with this version?',
       importOk: 'Imported: {n} maps.', importBad: 'The file is not a valid Gray Zones Mapper export.',
-      versionSaved: 'Version saved.', untitled: '(untitled)', curMark: 'open',
+      versionSaved: 'Version saved.', exportMenu: 'Export my maps (JSON)', importMenu: 'Import maps (JSON)', exportNone: 'There are no saved maps to export. Give the map a title to save it.', exportErr: 'Could not prepare the export.', syncedTab: 'This map was updated from another tab.', conflictTab: 'This map had changed in another tab. I opened the latest; what you had here is in the history.', vTab: 'other tab', untitled: '(untitled)', curMark: 'open',
       seeFicha: 'See sheet', copy: 'Copy link', saveVersion: 'Save version', copied: 'Link copied.', copyFail: 'Could not copy. Copy the link from the address bar.',
       print: 'Print / Save as PDF', close: 'Close', seeResult: 'See result',
       noteLabel: 'One line: what you saw and what you decided (optional; no people\'s names)',
@@ -633,7 +633,7 @@
     $('bbCode').textContent = codeStr(an);
     $('bbBand').textContent = an.st === 'empty' ? '' : an.st === 'toconfirm' ? l.toConfirm : an.st === 'incomplete' ? (an.minBand ? l.bands[an.minBand] + ' · ' + l.provisional : '—') : l.bands[an.minBand];
     $('fbCodeShow').textContent = hs ? fill(l.fbCode, { c: '#' + hs }) : l.fbNoCode;
-    if (!bannerLock && !booting) { try { history.replaceState(null, '', location.pathname + location.search + (hs ? '#' + hs : '')); } catch (e) {} }
+    if (!bannerLock && !booting) { try { history.replaceState(null, '', location.pathname + location.search + (hs ? '#' + hs : '')); } catch (e) {} if (!transient && canSave(cur)) rememberTab(); }
     if ($('fichaModal').classList.contains('open')) renderFicha();
   }
   function staticTexts() {
@@ -744,11 +744,13 @@
     var d = new Date(v.at).toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     return { V: v.V, code: v.code, date: d, title: fill(L().ghostTitle, { d: d, c: v.code }) };
   }
-  function setBase(saved) { base = { data: JSON.parse(JSON.stringify(cur)), code: codeStr(analyze()), saved: !!saved, snapped: false }; }
+  function setBase(saved) { var an = analyze(); base = { data: JSON.parse(JSON.stringify(cur)), code: codeStr(an), geo: geoSig(an.V), saved: !!saved, snapped: false }; }
   function maybeAutoVersion() {
     if (!storeOK || !base || !base.saved || base.snapped || !canSave(cur)) return;
-    if (codeStr(analyze()) === base.code) return;
+    // Solo cuenta un cambio de posición en la matriz (1* y 1 ocupan el mismo sitio): así no se acumulan versiones iguales.
+    if (geoSig(analyze().V) === base.geo) return;
     base.snapped = true;
+    if (verCache.length && verCache[0].geo === base.geo) return; // la última versión ya guarda esa posición
     GZDB.put('versions', { id: uid(), mapId: cur.id, at: base.data.updated || Date.now(), code: base.code, kind: 'auto', data: base.data }).then(refreshMaps, function () {});
   }
   function syncTitleHint() {
@@ -756,7 +758,7 @@
     h.hidden = !(storeOK && hasContent(cur) && !canSave(cur));
   }
   function touch() {
-    cur.updated = Date.now();
+    cur.updated = Date.now(); dirty = true;
     if (transient) { transient = null; clearBanners(); }
     maybeAutoVersion();
     syncTitleHint();
@@ -764,19 +766,60 @@
     saveT = setTimeout(saveNow, 300);
   }
   var persistAsked = false, lastSave = null, saveErrShown = false;
+  // diskUpdated: la marca «updated» del mapa tal como esta pestaña lo leyó o lo guardó por última vez.
+  // Si en disco hay otra, es que otra pestaña lo ha cambiado: no se pisa.
+  var diskUpdated = null, dirty = false, saveQ = Promise.resolve();
+  var bc = null; try { bc = 'BroadcastChannel' in window ? new BroadcastChannel('gzm') : null; } catch (e) { bc = null; }
   function saveNow() {
-    clearTimeout(saveT);
+    clearTimeout(saveT); saveT = null;
+    if (!storeOK || !canSave(cur)) return Promise.resolve();
+    saveQ = saveQ.then(doSave, doSave);
+    return saveQ;
+  }
+  function doSave() {
     if (!storeOK || !canSave(cur)) return Promise.resolve();
     if (!persistAsked && navigator.storage && navigator.storage.persist) { persistAsked = true; navigator.storage.persist().catch(function () {}); }
     var snap = JSON.parse(JSON.stringify(cur));
-    return GZDB.put('maps', snap).then(function () { return GZDB.put('meta', { key: 'current', id: cur.id }); })
-      .then(function () { lastSave = { ok: true, at: Date.now() }; saveErrShown = false; refreshMaps(); },
-        function (err) {
-          var e = (err && (err.name || err.message)) || 'error';
-          lastSave = { ok: false, at: Date.now(), e: e };
-          if (!saveErrShown) { saveErrShown = true; toast(fill(L().saveErr, { e: e }), 9000); }
-          refreshMaps();
-        });
+    return GZDB.get('maps', snap.id).then(function (stored) {
+      if (stored && diskUpdated !== null && stored.updated !== diskUpdated && stored.updated !== snap.updated) return onConflict(stored, snap);
+      return GZDB.put('maps', snap).then(function () {
+        if (cur.id === snap.id) { diskUpdated = snap.updated; if (cur.updated === snap.updated) dirty = false; }
+        if (bc) { try { bc.postMessage({ t: 'saved', id: snap.id, updated: snap.updated }); } catch (e) {} }
+        return GZDB.put('meta', { key: 'current', id: snap.id });
+      }).then(function () { lastSave = { ok: true, at: Date.now() }; saveErrShown = false; rememberTab(); refreshMaps(); });
+    }).catch(function (err) {
+      var e = (err && (err.name || err.message)) || 'error';
+      lastSave = { ok: false, at: Date.now(), e: e };
+      if (!saveErrShown) { saveErrShown = true; toast(fill(L().saveErr, { e: e }), 9000); }
+      refreshMaps();
+    });
+  }
+  // Otra pestaña guardó este mapa mientras aquí se editaba: lo de aquí va al historial y se abre lo más reciente.
+  function onConflict(stored, snap) {
+    var an = analyzeMap(snap);
+    return GZDB.put('versions', { id: uid(), mapId: snap.id, at: snap.updated, code: an.code, kind: 'tab', data: snap }).then(function () {
+      if (cur.id === snap.id) { openMap(stored, null, true); toast(L().conflictTab, 9000); }
+      refreshMaps();
+    });
+  }
+  // Si otra pestaña guarda el mapa que está abierto aquí y aquí no hay cambios pendientes, se recarga.
+  function syncFromDisk(quiet) {
+    if (!storeOK || !canSave(cur) || dirty || diskUpdated === null) return;
+    var id = cur.id;
+    GZDB.get('maps', id).then(function (stored) {
+      if (!stored || id !== cur.id || dirty || stored.updated === diskUpdated) return;
+      openMap(stored, null, true);
+      if (!quiet) toast(L().syncedTab);
+    }).catch(function () {});
+  }
+  if (bc) bc.onmessage = function (ev) {
+    var d = ev.data || {};
+    if (d.t !== 'saved') return;
+    if (d.id === cur.id) syncFromDisk(); else refreshMaps();
+  };
+  // Cada pestaña recuerda qué mapa tenía abierto y con qué enlace, para que al recargar abra ese y no otro.
+  function rememberTab() {
+    try { sessionStorage.setItem('gzm-tab', JSON.stringify({ id: cur.id, hash: location.hash })); } catch (e) {}
   }
   function analyzeMap(m) { var saved = cur; cur = normMap(m); var an = analyze(), code = codeStr(an); cur = saved; return { an: an, code: code }; }
   function bandName(an) {
@@ -792,11 +835,14 @@
     el.textContent = lastSave.ok ? fill(l.savedOk, { t: new Date(lastSave.at).toLocaleTimeString(lang === 'es' ? 'es-ES' : 'en-GB') }) : fill(l.saveErr, { e: lastSave.e });
     el.className = 'small ' + (lastSave.ok ? 'ok' : 'err');
   }
+  var exportCache = { maps: null, versions: null };
   function refreshMaps() {
     renderSaveState();
     var l = L(), loc = lang === 'es' ? 'es-ES' : 'en-GB';
     if (!storeOK) { $('mapList').innerHTML = ''; $('histList').innerHTML = ''; $('mapsCount').textContent = ''; return; }
+    GZDB.all('versions').then(function (vs) { exportCache.versions = vs; }, function () {});
     GZDB.all('maps').then(function (maps) {
+      exportCache.maps = maps.slice();
       maps.sort(function (a, b) { return b.updated - a.updated; });
       $('mapsCount').textContent = maps.length ? String(maps.length) : '';
       if (!maps.length) { $('mapList').innerHTML = '<p class="empty-note">' + l.mapsEmptyTitle + ' ' + l.noMaps + '</p>'; return; }
@@ -813,7 +859,7 @@
       if (!vs.length) { $('histList').innerHTML = '<p class="empty-note">' + l.noHist + '</p>'; return; }
       var now = '<div class="card cur"><span class="ct small">' + l.vNow + '</span><span class="cc">' + esc(codeStr(analyze())) + '</span><span class="cm">' + esc(bandName(analyze())) + '</span><span class="ca"></span></div>';
       $('histList').innerHTML = now + vs.map(function (v) {
-        var r = analyzeMap(v.data), kind = v.kind === 'auto' ? l.vAuto : v.kind === 'restore' ? l.vRestore : l.vManual;
+        var r = analyzeMap(v.data), kind = v.kind === 'auto' ? l.vAuto : v.kind === 'restore' ? l.vRestore : v.kind === 'tab' ? l.vTab : l.vManual;
         return '<div class="card"><span class="ct small">' + new Date(v.at).toLocaleString(loc) + '</span><span class="cc">' + esc(v.code || r.code) + '</span>' +
           '<span class="cm">' + esc(bandName(r.an)) + ' · ' + kind + '</span><span class="ca"><button type="button" class="btn xs" data-restore="' + esc(v.id) + '">' + l.restore + '</button></span></div>';
       }).join('');
@@ -853,12 +899,13 @@
     b.updated = typeof m.updated === 'number' ? m.updated : Date.now();
     return b;
   }
-  function openMap(m, why) {
-    clearTimeout(saveT);
-    cur = normMap(m); transient = why || null;
+  function openMap(m, why, keepActive) {
+    clearTimeout(saveT); saveT = null;
+    cur = normMap(m); transient = why || null; dirty = false;
+    diskUpdated = !why && canSave(cur) ? cur.updated : null;
     setBase(!why && canSave(cur));
     var firstMissing = K.filter(function (k) { return val(k) === null; })[0];
-    active = firstMissing || 'OR';
+    if (!keepActive || K.indexOf(active) < 0) active = firstMissing || 'OR';
     verCache = [];
     fullRender();
     syncTitleHint();
@@ -1076,7 +1123,7 @@
       var before = JSON.parse(JSON.stringify(cur));
       GZDB.put('versions', { id: uid(), mapId: cur.id, at: Date.now(), code: codeStr(analyze()), kind: 'restore', data: before }).catch(function () {});
       var m = normMap(v.data); m.id = cur.id; m.title = m.title || before.title; m.updated = Date.now();
-      openMap(m); base.snapped = true; touch(); closeDrawer();
+      var du = diskUpdated; openMap(m); diskUpdated = du; base.snapped = true; touch(); closeDrawer();
     });
   });
   $('wipeBtn').addEventListener('click', function () {
@@ -1084,17 +1131,34 @@
     clearTimeout(saveT);
     GZDB.clearAll().then(function () { clearBanners(); openMap(blankMap()); });
   });
-  $('exportBtn').addEventListener('click', function () {
-    saveNow().then(function () { return Promise.all([GZDB.all('maps'), GZDB.all('versions')]); }).then(function (r) {
-      var data = { format: 'gz-mapa', version: 2, exported: new Date().toISOString(), maps: r[0], versions: r[1] };
+  // La descarga se arma dentro del mismo clic, sin esperar a la base de datos: Safari bloquea las descargas que empiezan después.
+  function exportMaps() {
+    if (!storeOK) { toast(L().exportErr); return; }
+    if (!exportCache.maps) {
+      // Aún no se ha leído la lista (muy al principio): se lee y se avisa para repetir el clic.
+      refreshMaps(); toast(L().exportErr); return;
+    }
+    try {
+      var maps = exportCache.maps.filter(function (m) { return m.id !== cur.id; });
+      if (canSave(cur)) maps.push(JSON.parse(JSON.stringify(cur)));
+      else { var old = exportCache.maps.filter(function (m) { return m.id === cur.id; })[0]; if (old) maps.push(old); }
+      if (!maps.length) { toast(L().exportNone, 6000); return; }
+      var ids = maps.map(function (m) { return m.id; });
+      var vers = (exportCache.versions || []).filter(function (v) { return ids.indexOf(v.mapId) >= 0; });
+      var data = { format: 'gz-mapa', version: 2, exported: new Date().toISOString(), maps: maps, versions: vers };
       var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'gray-zones-mapas-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.rel = 'noopener'; a.style.display = 'none';
       document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    }).catch(function () {});
-  });
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
+    } catch (e) { toast(L().exportErr); }
+    saveNow();
+  }
+  $('exportBtn').addEventListener('click', exportMaps);
+  $('exportMenuBtn').addEventListener('click', function () { closeMenus(); exportMaps(); });
+  $('importMenuBtn').addEventListener('click', function () { closeMenus(); $('importFile').click(); });
   $('importFile').addEventListener('change', function (ev) {
     var f = ev.target.files && ev.target.files[0]; if (!f) return;
     if (f.size > 5 * 1024 * 1024) { toast(L().importBad); ev.target.value = ''; return; }
@@ -1107,9 +1171,9 @@
       var ids = maps.map(function (m) { return m.id; });
       var vers = (Array.isArray(data.versions) ? data.versions : []).slice(0, 5000).filter(function (v) {
         return v && typeof v.id === 'string' && ids.indexOf(v.mapId) >= 0 && typeof v.at === 'number';
-      }).map(function (v) { return { id: v.id.slice(0, 80), mapId: v.mapId, at: v.at, code: str(v.code, 40), data: normMap(v.data) }; });
+      }).map(function (v) { return { id: v.id.slice(0, 80), mapId: v.mapId, at: v.at, code: str(v.code, 40), kind: ['auto', 'manual', 'restore', 'tab'].indexOf(v.kind) >= 0 ? v.kind : 'manual', data: normMap(v.data) }; });
       GZDB.putMany('maps', maps).then(function () { return vers.length ? GZDB.putMany('versions', vers) : null; })
-        .then(function () { toast(fill(L().importOk, { n: maps.length })); refreshMaps(); }, function () { toast(L().importBad); });
+        .then(function () { toast(fill(L().importOk, { n: maps.length })); var same = maps.filter(function (m) { return m.id === cur.id; })[0]; if (same) openMap(same, null, true); else if (!hasContent(cur) && !cur.title.trim()) { var top = maps.slice().sort(function (x, y) { return y.updated - x.updated; })[0]; if (top) { clearBanners(); openMap(top); saveNow(); } } refreshMaps(); }, function () { toast(L().importBad); });
     };
     rd.readAsText(f);
     ev.target.value = '';
@@ -1136,7 +1200,8 @@
   });
   // Guarda en cuanto la página se oculta o se cierra (Safari puede cortar el guardado diferido).
   window.addEventListener('pagehide', function () { saveNow(); });
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveNow(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveNow(); else syncFromDisk(); });
+  window.addEventListener('focus', function () { syncFromDisk(); });
   // Al volver con «atrás», si la página viene de la caché del navegador, recarga el mapa guardado.
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted || !storeOK) return;
@@ -1159,7 +1224,11 @@
     storeOK = ok;
     staticTexts();
     if (!ok) toast(fill(L().saveErr, { e: 'IndexedDB' }), 9000);
-    var loadSaved = ok ? GZDB.get('meta', 'current').then(function (m) { return m ? GZDB.get('maps', m.id) : null; })
+    var tab = null; try { tab = JSON.parse(sessionStorage.getItem('gzm-tab') || 'null'); } catch (e) { tab = null; }
+    // Al recargar una pestaña, si la URL es la que esta misma pestaña escribió, se abre su mapa (aunque otra pestaña lo haya cambiado).
+    var mine = tab && tab.id && location.hash && tab.hash === location.hash;
+    var loadSaved = ok ? (mine ? GZDB.get('maps', tab.id) : Promise.resolve(null)).then(function (m) { return m ? { id: m.id, own: m } : GZDB.get('meta', 'current'); })
+      .then(function (m) { return m && m.own ? m.own : m ? GZDB.get('maps', m.id) : null; })
       .then(function (map) {
         if (map) return map;
         // Sin marca de mapa abierto: abre el más reciente.
@@ -1170,7 +1239,7 @@
       // Al recargar, la URL trae el código del mapa abierto: si coincide, se abre el guardado (con su diario).
       if (map) {
         var same = location.hash === '#' + (function () { var saved = cur; cur = normMap(map); var h = hashStr(); cur = saved; return h; })();
-        if (!location.hash || location.hash === '#' || same) { openMap(map); return; }
+        if (!location.hash || location.hash === '#' || same || (mine && map.id === tab.id)) { openMap(map); return; }
       }
       if (readLocation()) { refreshMaps(); return; }
       refreshMaps(); render();
