@@ -73,6 +73,16 @@
   status = 301
 
 [[redirects]]
+  from = "/v2/*"
+  to = "/app/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/v2"
+  to = "/app/"
+  status = 301
+
+[[redirects]]
   from = "/matriz"
   to = "/app/"
   status = 301

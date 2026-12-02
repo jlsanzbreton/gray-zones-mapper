@@ -12,6 +12,30 @@
     a.href = 'mailto:' + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
     if (!a.classList.contains('btn')) a.textContent = addr;
   });
+  // «Volver»: si se llega desde la matriz (/app/), vuelve allí y no a la portada.
+  document.querySelectorAll('.js-back').forEach(function (a) {
+    try {
+      var r = new URL(document.referrer);
+      if (r.origin === location.origin && r.pathname.indexOf('/app/') === 0) a.href = r.pathname;
+    } catch (e) {}
+  });
+  // Selector de tema (portada): claro, oscuro o como el sistema.
+  var themeBtns = document.querySelectorAll('[data-theme-set]');
+  if (themeBtns.length && !document.getElementById('themeGroup')) {
+    var cur = 'system';
+    try { cur = localStorage.getItem('gzm-theme') || 'system'; } catch (e) {}
+    var paint = function () { themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === cur ? 'true' : 'false'); }); };
+    themeBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        cur = b.getAttribute('data-theme-set');
+        try { localStorage.setItem('gzm-theme', cur); } catch (e) {}
+        if (cur === 'system') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', cur);
+        paint();
+      });
+    });
+    paint();
+  }
   // Botón «volver arriba»: aparece al bajar más de tres cuartos de pantalla.
   var topBtn = document.querySelector('.back-to-top');
   if (topBtn) {
